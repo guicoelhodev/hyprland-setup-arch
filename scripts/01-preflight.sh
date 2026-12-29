@@ -1,32 +1,32 @@
 #!/usr/bin/env bash
-# Etapa 1: Verificações iniciais e seleção obrigatória do AUR helper
+# Step 1: Preflight checks and required AUR helper selection
 
-ui_step 1 6 "Pré-requisitos e AUR Helper"
+ui_step 1 6 "Prerequisites & AUR Helper"
 
 if [[ "$EUID" -eq 0 ]]; then
-    ui_error "Não execute este instalador como root. Execute com seu usuário normal."
+    ui_error "Do not run this installer as root. Run it as your regular user."
     exit 1
 fi
 
 if ! command -v pacman >/dev/null 2>&1; then
-    ui_error "pacman não encontrado. Este setup foi feito para Arch Linux (e derivados)."
+    ui_error "pacman not found. This setup targets Arch Linux (and derivatives)."
     exit 1
 fi
 
 if [[ ! -f /etc/arch-release ]]; then
-    ui_warn "Arquivo /etc/arch-release não detectado. Prosseguindo porque pacman está disponível."
+    ui_warn "/etc/arch-release not found. Continuing because pacman is available."
 fi
 
-ui_choose "Qual AUR helper você utiliza neste sistema?" "paru" "yay"
+ui_choose "Which AUR helper do you use on this system?" "paru" "yay"
 AUR_HELPER="$UI_CHOICE"
 export AUR_HELPER
 
 if ! command -v "$AUR_HELPER" >/dev/null 2>&1; then
     printf "\n"
-    ui_error "O AUR helper '${AUR_HELPER}' não está instalado."
-    ui_error "Pré-requisito obrigatório: instale 'paru' ou 'yay' antes de executar este script."
-    ui_info "Este instalador não se responsabiliza por instalar AUR helpers automaticamente."
+    ui_error "AUR helper '${AUR_HELPER}' is not installed."
+    ui_error "Required prerequisite: please install 'paru' or 'yay' before running this script."
+    ui_info "This installer does not install AUR helpers automatically."
     exit 1
 fi
 
-ui_ok "AUR helper detectado: $AUR_HELPER ($(command -v "$AUR_HELPER"))"
+ui_ok "AUR helper detected: $AUR_HELPER ($(command -v "$AUR_HELPER"))"

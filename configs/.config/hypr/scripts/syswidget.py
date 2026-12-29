@@ -922,19 +922,19 @@ class SysWidgetApp(Gtk.Application):
                     self.lbl_gpu_name.set_label(f"󰢮 {gpu['name']}")
                     self.lbl_gpu_val.set_label(f"{gpu['util']}% • {gpu['temp']:.0f}°C • {gpu['mem_used']}M")
                 else:
-                    self.lbl_gpu_val.set_label("lendo...")
+                    self.lbl_gpu_val.set_label("reading...")
 
             bat = self.metrics.read_battery()
             if bat is not None:
                 cap, status = bat
-                status_pt = {
-                    "Charging": "Carregando",
-                    "Discharging": "Bateria",
-                    "Full": "Completa",
-                    "Not charging": "Conectado",
+                status_en = {
+                    "Charging": "Charging",
+                    "Discharging": "Battery",
+                    "Full": "Full",
+                    "Not charging": "Plugged",
                 }.get(status, status)
                 self.bat_row.set_visible(True)
-                self.lbl_bat_val.set_label(f"{cap}% ({status_pt})")
+                self.lbl_bat_val.set_label(f"{cap}% ({status_en})")
             else:
                 self.bat_row.set_visible(False)
 

@@ -407,7 +407,7 @@ class SpotifastPopover(Gtk.Application):
         info_col.set_valign(Gtk.Align.CENTER)
         top_row.append(info_col)
 
-        self.title_label = Gtk.Label(label="Carregando...")
+        self.title_label = Gtk.Label(label="Loading...")
         self.title_label.add_css_class("track-title")
         self.title_label.set_xalign(0)
         self.title_label.set_ellipsize(Pango.EllipsizeMode.END)

@@ -1,18 +1,18 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-options="󰐥  Desligar\n󰜉  Reiniciar\n󰤄  Suspender"
+options="󰐥  Shutdown\n󰜉  Reboot\n󰤄  Suspend"
 
 chosen="$(printf "%b" "$options" | rofi -dmenu -i -theme-str 'window { width: 240px; } mainbox { children: [listview]; } listview { lines: 3; }')"
 
 case "${chosen:-}" in
-    *"Desligar")
-        hyprshutdown -t "Desligando..." --post-cmd "systemctl poweroff"
+    *"Shutdown")
+        hyprshutdown -t "Shutting down..." --post-cmd "systemctl poweroff"
         ;;
-    *"Reiniciar")
-        hyprshutdown -t "Reiniciando..." --post-cmd "systemctl reboot"
+    *"Reboot")
+        hyprshutdown -t "Rebooting..." --post-cmd "systemctl reboot"
         ;;
-    *"Suspender")
+    *"Suspend")
         systemctl suspend
         ;;
 esac

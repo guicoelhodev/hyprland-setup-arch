@@ -1,30 +1,34 @@
-# Hyprland & portais
+# Hyprland & portals
 hyprland
 hypridle
 hyprlock
 hyprpaper
 hyprsunset
+hyprshutdown
 xdg-desktop-portal-hyprland
 xdg-desktop-portal-gtk
 
-# UI, barra, launcher, notificações e terminal
+# UI, bar, launcher, notifications & terminal
 waybar
 rofi
 swaync
+libnotify
 kitty
 yazi
 
-# Clipboard, screenshot e utilitários de sistema
+# Clipboard, screenshot & system utilities
 cliphist
 wl-clipboard
 grim
 slurp
 polkit-gnome
 blueman
+bluez
+bluez-utils
 brightnessctl
 playerctl
 
-# Áudio e rede
+# Audio & network
 pipewire
 pipewire-pulse
 wireplumber
@@ -32,12 +36,12 @@ pavucontrol
 networkmanager
 nm-connection-editor
 
-# Widgets GTK4 (popovers da Waybar e syswidget)
+# GTK4 widgets (Waybar popovers & syswidget)
 python
 python-gobject
 gtk4
 gtk4-layer-shell
 
-# Fontes
+# Fonts
 ttf-jetbrains-mono-nerd
 ttf-fira-sans

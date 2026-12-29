@@ -1,19 +1,19 @@
 #!/usr/bin/env bash
-# Etapa 5: Aplicação dos dotfiles (cópia com backup automático) e personalização
+# Step 5: Deploy dotfiles (copy with automatic backups) and apply customizations
 
-ui_step 5 6 "Aplicação dos Dotfiles"
+ui_step 5 6 "Deploying Dotfiles"
 
 mkdir -p "$HOME/wallpapers"
-ui_ok "Pasta garantida: $HOME/wallpapers"
+ui_ok "Directory ready: $HOME/wallpapers"
 
 for wall in "$REPO_DIR/configs/wallpapers/"*; do
     if [[ -f "$wall" ]]; then
         cp -a "$wall" "$HOME/wallpapers/"
-        ui_ok "Wallpaper copiado: $HOME/wallpapers/$(basename "$wall")"
+        ui_ok "Wallpaper copied: $HOME/wallpapers/$(basename "$wall")"
     fi
 done
 
-# Módulos obrigatórios
+# Required modules
 required_dirs=(
     "hypr"
     "rofi"
@@ -28,16 +28,16 @@ for dir in "${required_dirs[@]}"; do
     copy_with_backup "$REPO_DIR/configs/.config/$dir" "$HOME/.config/$dir"
 done
 
-# Garantir permissão de execução nos scripts do Hyprland
+# Ensure Hyprland helper scripts are executable
 chmod +x "$HOME/.config/hypr/scripts/"*.sh "$HOME/.config/hypr/scripts/"*.py
 
-# Módulos opcionais: btop e fastfetch
+# Optional modules: btop and fastfetch
 if [[ "${INSTALL_TERM_EXTRAS:-false}" == "true" ]]; then
     copy_with_backup "$REPO_DIR/configs/.config/btop" "$HOME/.config/btop"
     copy_with_backup "$REPO_DIR/configs/.config/fastfetch" "$HOME/.config/fastfetch"
 fi
 
-# Módulos opcionais: Zsh + Oh My Posh
+# Optional modules: Zsh + Oh My Posh
 if [[ "${INSTALL_SHELL_ZSH:-false}" == "true" ]]; then
     copy_with_backup "$REPO_DIR/configs/.config/ohmyposh" "$HOME/.config/ohmyposh"
     copy_with_backup "$REPO_DIR/configs/.config/zshrc" "$HOME/.config/zshrc"
@@ -45,33 +45,33 @@ if [[ "${INSTALL_SHELL_ZSH:-false}" == "true" ]]; then
 fi
 
 # ------------------------------------------------------------------
-# Personalizações aplicadas SOMENTE nas cópias em $HOME
+# Customizations applied ONLY to the copies inside $HOME
 # ------------------------------------------------------------------
 HYPR_LUA="$HOME/.config/hypr/hyprland.lua"
 WAYBAR_CFG="$HOME/.config/waybar/config.jsonc"
 
-# 1. GPU não-NVIDIA: comentar variáveis NVIDIA
+# 1. Non-NVIDIA GPU: comment out NVIDIA env vars
 if [[ "${GPU_CHOICE:-other}" == "amd" || "${GPU_CHOICE:-other}" == "other" ]]; then
     sed -i -E 's|^(hl\.env\("LIBVA_DRIVER_NAME", "nvidia"\))|-- \1|' "$HYPR_LUA"
     sed -i -E 's|^(hl\.env\("__GLX_VENDOR_LIBRARY_NAME", "nvidia"\))|-- \1|' "$HYPR_LUA"
-    ui_ok "Variáveis de ambiente NVIDIA desativadas em $HYPR_LUA (compatível com ${GPU_CHOICE})."
+    ui_ok "NVIDIA environment variables disabled in $HYPR_LUA (compatible with ${GPU_CHOICE})."
 fi
 
-# 2. Teclado ABNT2
+# 2. ABNT2 keyboard layout
 if [[ "${KB_LAYOUT:-us-intl}" == "br-abnt2" ]]; then
     sed -i 's/kb_layout = "us"/kb_layout = "br"/' "$HYPR_LUA"
     sed -i 's/kb_variant = "intl"/kb_variant = "abnt2"/' "$HYPR_LUA"
-    ui_ok "Layout de teclado ajustado para br (ABNT2) em $HYPR_LUA."
+    ui_ok "Keyboard layout set to br (ABNT2) in $HYPR_LUA."
 fi
 
-# 3. Widget de monitoramento (syswidget.py)
+# 3. System monitor widget (syswidget.py)
 if [[ "${INSTALL_SYSWIDGET:-true}" == "false" ]]; then
     sed -i -E 's|^([[:space:]]*)(hl\.exec_cmd\("~/\.config/hypr/scripts/syswidget\.py"\))|\1-- \2|' "$HYPR_LUA"
-    ui_ok "Autostart do syswidget.py comentado em $HYPR_LUA."
+    ui_ok "syswidget.py autostart commented out in $HYPR_LUA."
 fi
 
-# 4. Módulo mpris da Waybar
+# 4. Waybar mpris module
 if [[ "${INSTALL_MPRIS:-true}" == "false" ]]; then
     sed -i 's/"mpris", //' "$WAYBAR_CFG"
-    ui_ok "Módulo mpris removido de $WAYBAR_CFG."
+    ui_ok "mpris module removed from $WAYBAR_CFG."
 fi

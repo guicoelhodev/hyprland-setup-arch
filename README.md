@@ -1,15 +1,15 @@
 # Hyprland Setup — Arch Linux
 
-Guia pessoal, *dotfiles* e instalador interativo em **Bash puro** para replicar meu ambiente **Hyprland** no **Arch Linux**, com suporte a **AMD** e **NVIDIA**.
+Personal guide, *dotfiles*, and interactive **pure-Bash** installer to replicate my minimalist **Hyprland** setup on **Arch Linux**, with support for both **AMD** and **NVIDIA** GPUs.
 
-## Pré-requisitos
+## Prerequisites
 
-- **Arch Linux** (ou derivado com `pacman`) instalado e atualizado
-- Acesso à internet
-- `git` instalado
-- **`paru` ou `yay` já instalado** — o instalador exige um dos dois como pré-requisito e não instala AUR helpers automaticamente
+- **Arch Linux** (or derivative using `pacman`), installed and up to date
+- Active internet connection
+- `git` installed
+- **`paru` or `yay` already installed** — the installer requires one of them and does not install AUR helpers automatically
 
-## Como usar
+## Usage
 
 ```bash
 git clone git@github.com:guicoelhodev/hyprland-setup-arch.git
@@ -17,50 +17,50 @@ cd hyprland-setup-arch
 ./install.sh
 ```
 
-O script `install.sh` conduz a instalação em 6 etapas interativas:
+`install.sh` guides you through 6 interactive steps:
 
-1. **Pré-requisitos e AUR Helper:** escolhe entre `paru` e `yay` e verifica se o escolhido está instalado (aborta caso contrário).
-2. **GPU (AMD / NVIDIA / Híbrida / Intel):** instala os pacotes userspace adequados e ajusta automaticamente as variáveis de ambiente no `hyprland.lua`.
-3. **Pacotes Base:** instala os pacotes oficiais (`packages/core.txt`) via `pacman` e os obrigatórios do AUR (`packages/aur.txt`).
-4. **Preferências e Módulos Opcionais:**
-   - Layout de teclado (`us-intl` ou `br-abnt2`)
-   - Widget de monitoramento na área de trabalho (`syswidget.py`)
-   - Módulo `mpris` da Waybar para o **Spotifast** (`https://spotifast.rocks`, cliente nativo e leve para Spotify via AUR), com opção de instalar o pacote
-   - Utilitários de terminal (`btop` e `fastfetch`)
-   - Shell **Zsh + Oh My Posh** (`zsh`, `fzf`, `eza`, `neovim`, `oh-my-posh-bin`)
-   - Display Manager (`GDM`, `SDDM` ou manter atual / TTY)
-5. **Dotfiles:** cria `~/wallpapers` e **copia** os arquivos de `configs/` para `$HOME` com **backup automático** (`*.bak.<timestamp>`) do que já existir, aplicando suas escolhas somente nas cópias em `$HOME`.
-6. **Serviços:** habilita `NetworkManager`, `bluetooth` e o Display Manager selecionado, e exibe o resumo final.
+1. **Prerequisites & AUR Helper:** choose between `paru` and `yay` and verify it is installed (aborts otherwise).
+2. **GPU (AMD / NVIDIA / Hybrid / Intel):** installs the appropriate userspace drivers and adjusts environment variables in `hyprland.lua`.
+3. **Core Packages:** installs official packages (`packages/core.txt`) via `pacman` and required AUR packages (`packages/aur.txt`).
+4. **Preferences & Optional Modules:**
+   - Keyboard layout (`us-intl` or `br-abnt2`)
+   - Desktop system monitor widget (`syswidget.py`)
+   - Waybar `mpris` module for **Spotifast** (`https://spotifast.rocks`, a native lightweight Spotify client on the AUR), with an option to install it right away
+   - Terminal utilities (`btop` and `fastfetch`)
+   - **Zsh + Oh My Posh** (`zsh`, `fzf`, `eza`, `neovim`, `oh-my-posh-bin`)
+   - Display Manager (`GDM`, `SDDM`, or keep current / TTY)
+5. **Dotfiles:** creates `~/wallpapers`, copies bundled wallpapers, and **copies** `configs/` into `$HOME` with **automatic backups** (`*.bak.<timestamp>`) of existing files. Customizations are applied only to the copies in `$HOME`.
+6. **Services:** enables `NetworkManager`, `bluetooth`, and the selected Display Manager, then prints a summary.
 
-## Estrutura do repositório
+## Repository Structure
 
 ```text
 hyprland-setup-arch/
-├── install.sh              # Orquestrador interativo (Bash puro)
-├── configs/                # Dotfiles espelhando diretamente o $HOME
+├── install.sh              # Interactive orchestrator (pure Bash)
+├── configs/                # Dotfiles mirroring $HOME directly
 │   ├── .config/
 │   │   ├── bashrc/
 │   │   ├── btop/
 │   │   ├── fastfetch/
 │   │   ├── gtk-3.0/
 │   │   ├── gtk-4.0/
-│   │   ├── hypr/           # hyprland.lua, hypridle, hyprlock, hyprpaper, hyprsunset e scripts/
+│   │   ├── hypr/           # hyprland.lua, hypridle, hyprlock, hyprpaper, hyprsunset & scripts/
 │   │   ├── kitty/
 │   │   ├── ohmyposh/
 │   │   ├── rofi/
 │   │   ├── swaync/
 │   │   ├── waybar/
 │   │   └── zshrc/
-│   ├── .zshrc              # Loader modular sanitizado
-│   └── wallpapers/         # Espelha ~/wallpapers
-├── packages/               # Listas de pacotes (pacman e AUR)
+│   ├── .zshrc              # Sanitized modular Zsh loader
+│   └── wallpapers/         # Bundled wallpapers (Lady.png, Anime-Purple-Eyes.png)
+├── packages/               # Package lists (pacman & AUR)
 │   ├── aur.txt
 │   ├── core.txt
 │   ├── gpu-amd.txt
 │   ├── gpu-nvidia.txt
 │   ├── optional-shell.txt
 │   └── optional-terminal.txt
-├── scripts/                # Etapas modulares do instalador
+├── scripts/                # Modular installer steps
 │   ├── lib/
 │   │   ├── backup.sh
 │   │   └── ui.sh
@@ -71,24 +71,25 @@ hyprland-setup-arch/
 │   ├── 05-dotfiles.sh
 │   └── 06-services.sh
 ├── docs/
-│   └── keybindings.md      # Tabela completa de atalhos do Hyprland
+│   └── keybindings.md      # Complete Hyprland keybindings reference
 └── README.md
 ```
 
-## Atalhos
+## Keybindings
 
-Consulte a referência completa em [docs/keybindings.md](docs/keybindings.md).
+See the full reference in [docs/keybindings.md](docs/keybindings.md), or click the blue dot (`●`) next to the clock on Waybar to open the searchable floating cheatsheet.
 
-## Pós-instalação
+## Post-Installation
 
-- Os wallpapers `Lady.png` (padrão) e `Anime-Purple-Eyes.png` são copiados automaticamente para `~/wallpapers/`. Use `Super + W` para alternar entre eles ou adicionar os seus.
-- Para GPU **NVIDIA**, certifique-se de ter o driver de kernel adequado (`nvidia-open` ou `nvidia-dkms`) instalado para o seu kernel.
-- Reinicie a sessão e selecione **Hyprland**.
+- Default wallpapers `Lady.png` and `Anime-Purple-Eyes.png` are copied automatically to `~/wallpapers/`. Press `Super + W` to switch between them or add your own.
+- For **NVIDIA** GPUs, make sure the matching kernel driver (`nvidia-open` or `nvidia-dkms`) is installed for your kernel.
+- Log out (or reboot) and select **Hyprland**.
 
 ## Roadmap
 
-- [x] Criação do repositório e documentação inicial
-- [x] Documentar atalhos do Hyprland (`docs/keybindings.md`)
-- [x] Adicionar arquivos de configuração do Hyprland e utilitários
-- [x] Criar listas de pacotes (`packages/`) e instalador `.sh` em Bash puro
-- [ ] Adicionar capturas de tela do setup
+- [x] Initial repository and documentation
+- [x] Document Hyprland keybindings (`docs/keybindings.md`)
+- [x] Add Hyprland and utility dotfiles
+- [x] Create package lists (`packages/`) and pure-Bash `.sh` installer
+- [x] Add floating Waybar keybindings cheatsheet
+- [ ] Add screenshots of the setup

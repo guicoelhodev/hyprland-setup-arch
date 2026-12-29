@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Funções compartilhadas de interface em Bash puro (cores ANSI + prompts)
+# Shared pure-Bash UI helpers (ANSI colors + interactive prompts)
 
 if [[ -t 1 ]]; then
     RED=$'\033[0;31m'
@@ -24,26 +24,26 @@ ui_step() {
     local num="$1"
     local total="$2"
     local title="$3"
-    printf "\n%s%s[Etapa %s/%s] %s%s\n" "$BLUE" "$BOLD" "$num" "$total" "$title" "$RESET"
+    printf "\n%s%s[Step %s/%s] %s%s\n" "$BLUE" "$BOLD" "$num" "$total" "$title" "$RESET"
     printf "%s--------------------------------------------------%s\n" "$DIM" "$RESET"
 }
 
 ui_info()  { printf "%s==>%s %s\n" "$CYAN" "$RESET" "$*"; }
 ui_ok()    { printf "%s[OK]%s %s\n" "$GREEN" "$RESET" "$*"; }
-ui_warn()  { printf "%s[AVISO]%s %s\n" "$YELLOW" "$RESET" "$*"; }
-ui_error() { printf "%s[ERRO]%s %s\n" "$RED" "$RESET" "$*" >&2; }
+ui_warn()  { printf "%s[WARN]%s %s\n" "$YELLOW" "$RESET" "$*"; }
+ui_error() { printf "%s[ERROR]%s %s\n" "$RED" "$RESET" "$*" >&2; }
 
-# Uso: ui_confirm "Pergunta?" "S" (ou "N")
-# Retorna 0 para Sim, 1 para Não
+# Usage: ui_confirm "Question?" "Y" (or "N")
+# Returns 0 for Yes, 1 for No
 ui_confirm() {
     local prompt="$1"
-    local default="${2:-S}"
+    local default="${2:-Y}"
     local hint answer
 
-    if [[ "${default^^}" == "S" ]]; then
-        hint="[S/n]"
+    if [[ "${default^^}" == "Y" ]]; then
+        hint="[Y/n]"
     else
-        hint="[s/N]"
+        hint="[y/N]"
     fi
 
     while true; do
@@ -51,15 +51,15 @@ ui_confirm() {
         read -r answer || answer=""
         answer="${answer:-$default}"
         case "${answer,,}" in
-            s|sim|y|yes) return 0 ;;
-            n|nao|não|no) return 1 ;;
-            *) ui_warn "Resposta inválida. Digite 's' ou 'n'." ;;
+            y|yes) return 0 ;;
+            n|no) return 1 ;;
+            *) ui_warn "Invalid response. Please enter 'y' or 'n'." ;;
         esac
     done
 }
 
-# Uso: ui_choose "Pergunta?" "Opção 1" "Opção 2" ...
-# Define UI_CHOICE (texto escolhido) e UI_CHOICE_INDEX (1..N)
+# Usage: ui_choose "Question?" "Option 1" "Option 2" ...
+# Sets UI_CHOICE (selected text) and UI_CHOICE_INDEX (1..N)
 ui_choose() {
     local prompt="$1"
     shift
@@ -73,18 +73,18 @@ ui_choose() {
     done
 
     while true; do
-        printf "\nDigite sua opção [1-%d]: " "$count"
+        printf "\nEnter your choice [1-%d]: " "$count"
         read -r choice || choice=""
         if [[ "$choice" =~ ^[0-9]+$ ]] && (( choice >= 1 && choice <= count )); then
             UI_CHOICE_INDEX="$choice"
             UI_CHOICE="${options[$((choice - 1))]}"
             return 0
         fi
-        ui_warn "Opção inválida. Escolha um número entre 1 e $count."
+        ui_warn "Invalid option. Choose a number between 1 and $count."
     done
 }
 
-# Lê nomes de pacotes de um arquivo ignorando linhas vazias e comentários (#)
+# Read package names from a file, skipping empty lines and comments (#)
 read_packages_file() {
     local file="$1"
     [[ -f "$file" ]] || return 1

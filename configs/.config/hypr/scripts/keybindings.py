@@ -90,64 +90,64 @@ def make_keyboard_icon(color: str = "#7aa2f7", size: int = 16) -> Gtk.Image:
 # ---------------------------------------------------------------------------
 KEYBINDINGS = [
     (
-        "Apps & Utilitários",
+        "Apps & Utilities",
         "accent-blue",
         [
-            ("Terminal kitty", "Super + Enter"),
-            ("Launcher rofi", "Super + D"),
-            ("Mostrar/ocultar Waybar", "Super + B"),
-            ("Gerenciador de arquivos yazi", "Super + E"),
-            ("Histórico clipboard", "Super + V"),
-            ("Seletor de wallpaper", "Super + W"),
-            ("Print de área", "Super + Shift + S"),
-            ("Filtro luz noturna", "Super + N"),
+            ("Kitty terminal", "Super + Enter"),
+            ("Rofi launcher", "Super + D"),
+            ("Toggle Waybar", "Super + B"),
+            ("Yazi file manager", "Super + E"),
+            ("Clipboard history", "Super + V"),
+            ("Wallpaper picker", "Super + W"),
+            ("Area screenshot", "Super + Shift + S"),
+            ("Night light filter", "Super + N"),
         ],
     ),
     (
-        "Sessão",
+        "Session",
         "accent-red",
         [
-            ("Bloquear tela", "Super + Shift + Esc"),
-            ("Menu de energia", "Super + Shift + E"),
+            ("Lock screen", "Super + Shift + Esc"),
+            ("Power menu", "Super + Shift + E"),
         ],
     ),
     (
-        "Janelas & Mouse",
+        "Windows & Mouse",
         "accent-purple",
         [
-            ("Fechar janela", "Super + Q"),
-            ("Tela cheia", "Super + F"),
-            ("Maximizar", "Super + M"),
-            ("Alternar flutuante", "Super + T"),
-            ("Alternar split", "Super + Shift + I"),
-            ("Mover janela", "Super + Botão Esq."),
-            ("Redimensionar", "Super + Botão Dir."),
+            ("Close window", "Super + Q"),
+            ("Fullscreen", "Super + F"),
+            ("Maximize", "Super + M"),
+            ("Toggle floating", "Super + T"),
+            ("Toggle split", "Super + Shift + I"),
+            ("Move window", "Super + Left Click"),
+            ("Resize window", "Super + Right Click"),
         ],
     ),
     (
-        "Navegação Vim",
+        "Vim Navigation",
         "accent-green",
         [
-            ("Mover foco", "Super + H/J/K/L"),
-            ("Trocar janela", "Super + Ctrl/Alt + H/J/K/L"),
-            ("Redimensionar janela", "Super + Shift + H/J/K/L"),
+            ("Focus window", "Super + H/J/K/L"),
+            ("Swap window", "Super + Ctrl/Alt + H/J/K/L"),
+            ("Resize window", "Super + Shift + H/J/K/L"),
         ],
     ),
     (
         "Workspaces",
         "accent-cyan",
         [
-            ("Ir para workspace 1..10", "Super + 1..9, 0"),
-            ("Mover janela para workspace", "Super + Shift + 1..9, 0"),
+            ("Switch to workspace 1..10", "Super + 1..9, 0"),
+            ("Move window to workspace", "Super + Shift + 1..9, 0"),
         ],
     ),
     (
         "Hardware",
         "accent-yellow",
         [
-            ("Áudio wpctl", "Volume +/- / Mute / Mic"),
-            ("Brilho brightnessctl", "Brilho +/-"),
-            ("Mídia playerctl", "Play / Pause / Next / Prev"),
+            ("Audio (wpctl)", "Volume +/- / Mute / Mic"),
+            ("Brightness (brightnessctl)", "Brightness +/-"),
+            ("Media (playerctl)", "Play / Pause / Next / Prev"),
         ],
     ),
 ]
@@ -312,7 +312,7 @@ class KeybindingsApp(Gtk.Application):
         )
 
         win = Gtk.ApplicationWindow(application=self)
-        win.set_title("Atalhos do Hyprland")
+        win.set_title("Hyprland Keybindings")
         win.set_resizable(False)
         win.set_decorated(False)
         win.set_default_size(500, 540)
@@ -343,9 +343,9 @@ class KeybindingsApp(Gtk.Application):
         header_text.set_hexpand(True)
         header_text.set_valign(Gtk.Align.CENTER)
 
-        lbl_title = Gtk.Label(label="Atalhos do Hyprland", xalign=0)
+        lbl_title = Gtk.Label(label="Hyprland Keybindings", xalign=0)
         lbl_title.add_css_class("kb-title")
-        lbl_sub = Gtk.Label(label="Super = tecla Windows · Esc para fechar", xalign=0)
+        lbl_sub = Gtk.Label(label="Super = Windows key · Press Esc to close", xalign=0)
         lbl_sub.add_css_class("kb-subtitle")
 
         header_text.append(lbl_title)
@@ -359,7 +359,7 @@ class KeybindingsApp(Gtk.Application):
         card.append(sep)
 
         search = Gtk.Entry()
-        search.set_placeholder_text("filtrar atalho...")
+        search.set_placeholder_text("filter shortcuts...")
         search.add_css_class("kb-search")
         search.connect("changed", self._on_search_changed)
         card.append(search)
@@ -403,7 +403,7 @@ class KeybindingsApp(Gtk.Application):
             content.append(section_box)
             self.sections.append((section_box, rows))
 
-        self.empty_label = Gtk.Label(label="Nenhum atalho encontrado.")
+        self.empty_label = Gtk.Label(label="No shortcuts found.")
         self.empty_label.add_css_class("kb-empty")
         self.empty_label.set_visible(False)
         content.append(self.empty_label)

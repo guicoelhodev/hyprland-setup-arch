@@ -4,10 +4,10 @@ set -euo pipefail
 rofi_cmd=(rofi -dmenu -i -p "wifi" -theme-str 'window { width: 420px; } listview { lines: 10; }')
 
 if [[ "$(nmcli radio wifi)" != "enabled" ]]; then
-    chosen="$(printf "󰤨  Ligar Wi-Fi\n" | "${rofi_cmd[@]}")" || exit 0
-    if [[ "$chosen" == *"Ligar Wi-Fi"* ]]; then
+    chosen="$(printf "󰤨  Enable Wi-Fi\n" | "${rofi_cmd[@]}")" || exit 0
+    if [[ "$chosen" == *"Enable Wi-Fi"* ]]; then
         nmcli radio wifi on
-        notify-send "Wi-Fi" "Wi-Fi ligado"
+        notify-send "Wi-Fi" "Wi-Fi enabled"
     fi
     exit 0
 fi
@@ -61,7 +61,7 @@ PY
 
 mapfile -t entries < <(list_networks)
 
-menu="󰤭  Desligar Wi-Fi\n󰑐  Atualizar redes"
+menu="󰤭  Disable Wi-Fi\n󰑐  Rescan networks"
 for row in "${entries[@]}"; do
     label="${row%%$'\t'*}"
     menu+="\n${label}"
@@ -71,13 +71,13 @@ chosen="$(printf "%b\n" "$menu" | "${rofi_cmd[@]}")" || exit 0
 [[ -z "$chosen" ]] && exit 0
 
 case "$chosen" in
-    *"Desligar Wi-Fi")
+    *"Disable Wi-Fi")
         nmcli radio wifi off
-        notify-send "Wi-Fi" "Wi-Fi desligado"
+        notify-send "Wi-Fi" "Wi-Fi disabled"
         exit 0
         ;;
-    *"Atualizar redes")
-        notify-send "Wi-Fi" "Buscando redes..."
+    *"Rescan networks")
+        notify-send "Wi-Fi" "Scanning networks..."
         nmcli device wifi rescan >/dev/null 2>&1 || true
         sleep 1
         exec "$0"
@@ -102,26 +102,26 @@ done
 # If already a saved connection, connect directly
 if nmcli -t -f NAME connection show | grep -Fxq -- "$ssid"; then
     if nmcli connection up id "$ssid" >/dev/null 2>&1; then
-        notify-send "Wi-Fi" "Conectado a $ssid"
+        notify-send "Wi-Fi" "Connected to $ssid"
     else
-        notify-send -u critical "Wi-Fi" "Falha ao conectar a $ssid"
+        notify-send -u critical "Wi-Fi" "Failed to connect to $ssid"
     fi
     exit 0
 fi
 
 # Otherwise prompt for password if secured
 if [[ -n "$sec" && "$sec" != "--" ]]; then
-    pass="$(rofi -dmenu -password -p "senha" -theme-str 'window { width: 320px; } listview { lines: 0; }' </dev/null)" || exit 0
+    pass="$(rofi -dmenu -password -p "password" -theme-str 'window { width: 320px; } listview { lines: 0; }' </dev/null)" || exit 0
     [[ -z "$pass" ]] && exit 0
     if nmcli device wifi connect "$ssid" password "$pass" >/dev/null 2>&1; then
-        notify-send "Wi-Fi" "Conectado a $ssid"
+        notify-send "Wi-Fi" "Connected to $ssid"
     else
-        notify-send -u critical "Wi-Fi" "Falha ao conectar a $ssid (verifique a senha)"
+        notify-send -u critical "Wi-Fi" "Failed to connect to $ssid (check password)"
     fi
 else
     if nmcli device wifi connect "$ssid" >/dev/null 2>&1; then
-        notify-send "Wi-Fi" "Conectado a $ssid"
+        notify-send "Wi-Fi" "Connected to $ssid"
     else
-        notify-send -u critical "Wi-Fi" "Falha ao conectar a $ssid"
+        notify-send -u critical "Wi-Fi" "Failed to connect to $ssid"
     fi
 fi

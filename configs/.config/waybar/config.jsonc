@@ -60,13 +60,13 @@
     "custom/keybindings": {
         "format": "●",
         "tooltip": true,
-        "tooltip-format": "Atalhos do Hyprland",
+        "tooltip-format": "Hyprland Keybindings",
         "on-click": "~/.config/hypr/scripts/keybindings.py"
     },
     "custom/power": {
         "format": "󰐥",
         "tooltip": true,
-        "tooltip-format": "Energia",
+        "tooltip-format": "Power",
         "on-click": "~/.config/hypr/scripts/powermenu.sh"
     }
 }

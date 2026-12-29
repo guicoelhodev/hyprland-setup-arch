@@ -1,66 +1,66 @@
-# Atalhos do Hyprland
+# Hyprland Keybindings
 
-Referência dos atalhos configurados em `configs/.config/hypr/hyprland.lua` (`mainMod = SUPER`).
+Reference for the keybindings configured in `configs/.config/hypr/hyprland.lua` (`mainMod = SUPER`).
 
-## Apps e Utilitários
+## Apps & Utilities
 
-| Atalho | Ação | Dependência / Script |
+| Shortcut | Action | Dependency / Script |
 | :--- | :--- | :--- |
-| `Super + Enter` | Abrir terminal | `kitty` |
-| `Super + D` | Launcher de aplicativos | `rofi -show drun` |
-| `Super + B` | Mostrar/ocultar barra | `waybar` |
-| `Super + E` | Gerenciador de arquivos | `kitty -e yazi` |
-| `Super + V` | Histórico da área de transferência | `cliphist`, `rofi`, `wl-clipboard` |
-| `Super + W` | Seletor de wallpaper | `~/.config/hypr/scripts/wallpaper.sh` |
-| `Super + Shift + S` | Captura de área da tela (clipboard) | `grimblast` |
-| `Super + N` | Ligar/desligar filtro de luz noturna | `hyprsunset` |
+| `Super + Enter` | Open terminal | `kitty` |
+| `Super + D` | Application launcher | `rofi -show drun` |
+| `Super + B` | Toggle bar | `waybar` |
+| `Super + E` | File manager | `kitty -e yazi` |
+| `Super + V` | Clipboard history | `cliphist`, `rofi`, `wl-clipboard` |
+| `Super + W` | Wallpaper picker | `~/.config/hypr/scripts/wallpaper.sh` |
+| `Super + Shift + S` | Screenshot area (clipboard) | `grimblast` |
+| `Super + N` | Toggle night light | `hyprsunset` |
 
-## Sessão
+## Session
 
-| Atalho | Ação | Dependência / Script |
+| Shortcut | Action | Dependency / Script |
 | :--- | :--- | :--- |
-| `Super + Shift + Esc` | Bloquear tela | `hyprlock` |
-| `Super + Shift + E` | Menu de energia | `~/.config/hypr/scripts/powermenu.sh` |
+| `Super + Shift + Esc` | Lock screen | `hyprlock` |
+| `Super + Shift + E` | Power menu | `~/.config/hypr/scripts/powermenu.sh` |
 
-## Janelas e Mouse
+## Windows & Mouse
 
-| Atalho | Ação |
+| Shortcut | Action |
 | :--- | :--- |
-| `Super + Q` | Fechar janela ativa |
-| `Super + F` | Alternar tela cheia (`fullscreen`) |
-| `Super + M` | Alternar maximizado (`maximized`) |
-| `Super + T` | Alternar flutuante (`floating`) |
-| `Super + Shift + I` | Alternar direção do split (`dwindle`) |
-| `Super + Botão Esquerdo` | Mover janela |
-| `Super + Botão Direito` | Redimensionar janela |
+| `Super + Q` | Close active window |
+| `Super + F` | Toggle fullscreen |
+| `Super + M` | Toggle maximize |
+| `Super + T` | Toggle floating |
+| `Super + Shift + I` | Toggle split direction (`dwindle`) |
+| `Super + Left Click` | Move window |
+| `Super + Right Click` | Resize window |
 
-## Navegação estilo Vim (`H / J / K / L`)
+## Vim Navigation (`H / J / K / L`)
 
-| Atalho | Ação |
+| Shortcut | Action |
 | :--- | :--- |
-| `Super + H / J / K / L` | Mover foco (esquerda / baixo / cima / direita) |
-| `Super + Ctrl + H / J / K / L` | Trocar janela de posição (`swap`) |
-| `Super + Alt + H / J / K / L` | Trocar janela de posição (`swap`) |
-| `Super + Shift + H / J / K / L` | Redimensionar janela (`±100px`, com repetição) |
+| `Super + H / J / K / L` | Focus (left / down / up / right) |
+| `Super + Ctrl + H / J / K / L` | Swap window position |
+| `Super + Alt + H / J / K / L` | Swap window position |
+| `Super + Shift + H / J / K / L` | Resize window (`±100px`, repeating) |
 
 ## Workspaces (`1..9, 0` → Workspaces `1..10`)
 
-| Atalho | Ação |
+| Shortcut | Action |
 | :--- | :--- |
-| `Super + 1..9, 0` | Ir para o workspace `1..10` |
-| `Super + Shift + 1..9, 0` | Mover janela ativa para o workspace `1..10` |
+| `Super + 1..9, 0` | Switch to workspace `1..10` |
+| `Super + Shift + 1..9, 0` | Move active window to workspace `1..10` |
 
-## Teclas de Hardware (Áudio, Brilho e Mídia)
+## Hardware Keys (Audio, Brightness & Media)
 
-Funcionam mesmo com a tela bloqueada (`locked = true`):
+Work even when the screen is locked (`locked = true`):
 
-| Tecla | Ação | Dependência |
+| Key | Action | Dependency |
 | :--- | :--- | :--- |
-| `XF86AudioRaiseVolume` | Aumentar volume (`+5%`, máx. 100%) | `wireplumber` (`wpctl`) |
-| `XF86AudioLowerVolume` | Diminuir volume (`-5%`) | `wireplumber` (`wpctl`) |
-| `XF86AudioMute` | Mutar/desmutar saída de áudio | `wireplumber` (`wpctl`) |
-| `XF86AudioMicMute` | Mutar/desmutar microfone | `wireplumber` (`wpctl`) |
-| `XF86MonBrightnessUp` | Aumentar brilho (`+5%`) | `brightnessctl` |
-| `XF86MonBrightnessDown` | Diminuir brilho (`-5%`) | `brightnessctl` |
-| `XF86AudioNext` / `Prev` | Próxima / anterior faixa | `playerctl` |
+| `XF86AudioRaiseVolume` | Volume up (`+5%`, max 100%) | `wireplumber` (`wpctl`) |
+| `XF86AudioLowerVolume` | Volume down (`-5%`) | `wireplumber` (`wpctl`) |
+| `XF86AudioMute` | Mute/unmute audio output | `wireplumber` (`wpctl`) |
+| `XF86AudioMicMute` | Mute/unmute microphone | `wireplumber` (`wpctl`) |
+| `XF86MonBrightnessUp` | Brightness up (`+5%`) | `brightnessctl` |
+| `XF86MonBrightnessDown` | Brightness down (`-5%`) | `brightnessctl` |
+| `XF86AudioNext` / `Prev` | Next / previous track | `playerctl` |
 | `XF86AudioPlay` / `Pause` | Play / Pause | `playerctl` |

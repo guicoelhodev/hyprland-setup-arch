@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
-# Etapa 3: Instalação dos pacotes base (pacman e AUR)
+# Step 3: Core package installation (pacman and AUR)
 
-ui_step 3 6 "Pacotes Base do Setup"
+ui_step 3 6 "Core Setup Packages"
 
 mapfile -t core_pkgs < <(read_packages_file "$REPO_DIR/packages/core.txt")
-ui_info "Instalando ${#core_pkgs[@]} pacotes oficiais via pacman..."
+ui_info "Installing ${#core_pkgs[@]} official packages via pacman..."
 sudo pacman -S --needed "${core_pkgs[@]}"
-ui_ok "Pacotes oficiais instalados."
+ui_ok "Official packages installed."
 
 mapfile -t aur_pkgs < <(read_packages_file "$REPO_DIR/packages/aur.txt")
-ui_info "Instalando pacotes AUR obrigatórios via ${AUR_HELPER}: ${aur_pkgs[*]}"
+ui_info "Installing required AUR packages via ${AUR_HELPER}: ${aur_pkgs[*]}"
 "$AUR_HELPER" -S --needed "${aur_pkgs[@]}"
-ui_ok "Pacotes AUR obrigatórios instalados."
+ui_ok "Required AUR packages installed."

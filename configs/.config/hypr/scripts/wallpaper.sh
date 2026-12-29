@@ -6,7 +6,7 @@ HYPRPAPER_CONF="$HOME/.config/hypr/hyprpaper.conf"
 HYPRLOCK_CONF="$HOME/.config/hypr/hyprlock.conf"
 
 if [[ ! -d "$WALL_DIR" ]]; then
-    notify-send -u critical "Wallpaper" "Pasta não encontrada: $WALL_DIR"
+    notify-send -u critical "Wallpaper" "Folder not found: $WALL_DIR"
     exit 1
 fi
 
@@ -17,7 +17,7 @@ mapfile -d '' -t files < <(
 )
 
 if (( ${#files[@]} == 0 )); then
-    notify-send "Wallpaper" "Nenhuma imagem encontrada em $WALL_DIR"
+    notify-send "Wallpaper" "No images found in $WALL_DIR"
     exit 0
 fi
 

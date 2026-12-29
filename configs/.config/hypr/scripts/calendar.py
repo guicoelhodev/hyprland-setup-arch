@@ -60,29 +60,29 @@ gi.require_version("Gtk4LayerShell", "1.0")
 from gi.repository import Gdk, GLib, GLibUnix, Gtk, Gtk4LayerShell
 
 WEEKDAYS = [
-    "Segunda-feira",
-    "Terça-feira",
-    "Quarta-feira",
-    "Quinta-feira",
-    "Sexta-feira",
-    "Sábado",
-    "Domingo",
+    "Monday",
+    "Tuesday",
+    "Wednesday",
+    "Thursday",
+    "Friday",
+    "Saturday",
+    "Sunday",
 ]
 
 MONTHS = [
     "",
-    "janeiro",
-    "fevereiro",
-    "março",
-    "abril",
-    "maio",
-    "junho",
-    "julho",
-    "agosto",
-    "setembro",
-    "outubro",
-    "novembro",
-    "dezembro",
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November",
+    "December",
 ]
 
 CSS = b"""
@@ -225,7 +225,7 @@ class CalendarApp(Gtk.Application):
         )
 
         win = Gtk.ApplicationWindow(application=self)
-        win.set_title("Calendário")
+        win.set_title("Calendar")
         win.set_resizable(False)
         win.set_decorated(False)
         self.win = win
@@ -243,7 +243,7 @@ class CalendarApp(Gtk.Application):
 
         now = GLib.DateTime.new_now_local()
         weekday = WEEKDAYS[now.get_day_of_week() - 1]
-        date_text = f"{now.get_day_of_month()} de {MONTHS[now.get_month()]} de {now.get_year()}"
+        date_text = f"{MONTHS[now.get_month()]} {now.get_day_of_month()}, {now.get_year()}"
 
         header = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
         header_left = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2)
@@ -258,7 +258,7 @@ class CalendarApp(Gtk.Application):
         header_left.append(lbl_dt)
         header.append(header_left)
 
-        btn_today = Gtk.Button(label="Hoje")
+        btn_today = Gtk.Button(label="Today")
         btn_today.add_css_class("cal-today-btn")
         btn_today.set_valign(Gtk.Align.CENTER)
         header.append(btn_today)

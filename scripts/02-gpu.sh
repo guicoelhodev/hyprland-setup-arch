@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
-# Etapa 2: Compatibilidade de GPU (AMD / NVIDIA / Híbrida / Intel)
+# Step 2: GPU compatibility (AMD / NVIDIA / Hybrid / Intel)
 
-ui_step 2 6 "Configuração de GPU"
+ui_step 2 6 "GPU Configuration"
 
-ui_choose "Qual GPU este sistema utiliza?" \
+ui_choose "Which GPU does this system use?" \
     "AMD" \
     "NVIDIA" \
-    "Híbrida (AMD + NVIDIA)" \
-    "Intel / Pular etapa de GPU"
+    "Hybrid (AMD + NVIDIA)" \
+    "Intel / Skip GPU step"
 
 case "$UI_CHOICE_INDEX" in
     1) GPU_CHOICE="amd" ;;
@@ -19,19 +19,19 @@ export GPU_CHOICE
 
 if [[ "$GPU_CHOICE" == "amd" || "$GPU_CHOICE" == "hybrid" ]]; then
     mapfile -t amd_pkgs < <(read_packages_file "$REPO_DIR/packages/gpu-amd.txt")
-    ui_info "Instalando pacotes userspace AMD: ${amd_pkgs[*]}"
+    ui_info "Installing AMD userspace packages: ${amd_pkgs[*]}"
     sudo pacman -S --needed "${amd_pkgs[@]}"
-    ui_ok "Pacotes AMD instalados."
+    ui_ok "AMD packages installed."
 fi
 
 if [[ "$GPU_CHOICE" == "nvidia" || "$GPU_CHOICE" == "hybrid" ]]; then
     mapfile -t nvidia_pkgs < <(read_packages_file "$REPO_DIR/packages/gpu-nvidia.txt")
-    ui_info "Instalando pacotes userspace NVIDIA: ${nvidia_pkgs[*]}"
-    ui_warn "Certifique-se de que o driver de kernel adequado (ex.: nvidia-open ou nvidia-dkms) já está instalado para o seu kernel."
+    ui_info "Installing NVIDIA userspace packages: ${nvidia_pkgs[*]}"
+    ui_warn "Make sure the appropriate kernel driver (e.g. nvidia-open or nvidia-dkms) is already installed for your kernel."
     sudo pacman -S --needed "${nvidia_pkgs[@]}"
-    ui_ok "Pacotes NVIDIA instalados."
+    ui_ok "NVIDIA packages installed."
 fi
 
 if [[ "$GPU_CHOICE" == "other" ]]; then
-    ui_info "Etapa de pacotes de GPU ignorada. As variáveis NVIDIA serão desativadas no hyprland.lua."
+    ui_info "GPU package step skipped. NVIDIA environment variables will be disabled in hyprland.lua."
 fi

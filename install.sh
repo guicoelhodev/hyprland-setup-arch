@@ -10,8 +10,8 @@ source "$REPO_DIR/scripts/lib/ui.sh"
 source "$REPO_DIR/scripts/lib/backup.sh"
 
 ui_banner
-printf "Este instalador irá configurar o ambiente Hyprland no Arch Linux em etapas.\n"
-printf "%sOs arquivos existentes em ~/.config serão salvos em backup antes da cópia.%s\n" "$DIM" "$RESET"
+printf "This installer sets up a minimalist Hyprland environment on Arch Linux step by step.\n"
+printf "%sExisting files in ~/.config will be backed up before copying.%s\n" "$DIM" "$RESET"
 
 # shellcheck source=scripts/01-preflight.sh
 source "$REPO_DIR/scripts/01-preflight.sh"
