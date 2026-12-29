@@ -11,7 +11,7 @@ A minimalist, flat, zero-gap **Hyprland** desktop for **Arch Linux** — with a 
 
 <br />
 
-<img src="assets/desktop-preview.jpg" alt="Hyprland Desktop Preview" width="900" />
+<img src="assets/desktop-preview.png" alt="Hyprland Desktop Preview" width="900" />
 
 </div>
 
@@ -110,7 +110,7 @@ Click the **blue dot (`●`)** next to the clock on Waybar anytime to open the s
 hyprland-setup-arch/
 ├── install.sh                  # Pure-Bash linear orchestrator
 ├── assets/
-│   └── desktop-preview.jpg     # 16:9 preview shown in this README
+│   └── desktop-preview.png     # Real 16:9 VM screenshot shown in this README
 ├── configs/
 │   ├── .config/
 │   │   ├── btop/
