@@ -6,13 +6,17 @@ ui_step 5 5 "Services & Summary"
 enable_service_if_exists() {
     local svc="$1"
     local start_now="${2:-true}"
+    local force_enable="${3:-false}"
+    local enable_args=()
+
+    [[ "$force_enable" == "true" ]] && enable_args+=("--force")
 
     if systemctl list-unit-files "${svc}.service" >/dev/null 2>&1 && \
        systemctl list-unit-files "${svc}.service" | grep -q "^${svc}\.service"; then
         if [[ "$start_now" == "true" ]]; then
-            sudo systemctl enable --now "$svc"
+            sudo systemctl enable "${enable_args[@]}" --now "$svc"
         else
-            sudo systemctl enable "$svc"
+            sudo systemctl enable "${enable_args[@]}" "$svc"
         fi
         ui_ok "Service enabled: $svc"
     else
@@ -30,7 +34,7 @@ if [[ "${DM_CHOICE:-none}" == "sddm" ]]; then
     sudo cp -a "$REPO_DIR/configs/wallpapers/Lady.png" /usr/share/sddm/themes/minimal-dark/background.png
     printf "[Theme]\nCurrent=minimal-dark\nCursorTheme=Bibata-Modern-Ice\n" | sudo tee /etc/sddm.conf.d/theme.conf >/dev/null
     ui_ok "SDDM theme installed: /usr/share/sddm/themes/minimal-dark"
-    enable_service_if_exists "sddm" "false"
+    enable_service_if_exists "sddm" "false" "true"
 elif [[ "${DM_CHOICE:-none}" == "greetd" ]]; then
     if [[ -f /etc/greetd/config.toml ]]; then
         sudo cp -a /etc/greetd/config.toml "/etc/greetd/config.toml.bak.${BACKUP_TIMESTAMP}"
@@ -39,7 +43,7 @@ elif [[ "${DM_CHOICE:-none}" == "greetd" ]]; then
     sudo mkdir -p /etc/greetd
     sudo cp -a "$REPO_DIR/configs/greetd/config.toml" /etc/greetd/config.toml
     ui_ok "greetd + tuigreet configured: /etc/greetd/config.toml"
-    enable_service_if_exists "greetd" "false"
+    enable_service_if_exists "greetd" "false" "true"
 else
     ui_info "Display Manager left untouched (keep current / TTY)."
 fi
