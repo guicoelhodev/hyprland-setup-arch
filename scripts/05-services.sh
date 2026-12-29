@@ -23,8 +23,25 @@ enable_service_if_exists() {
 enable_service_if_exists "NetworkManager" "true"
 enable_service_if_exists "bluetooth" "true"
 
-if [[ "${DM_CHOICE:-none}" == "gdm" || "${DM_CHOICE:-none}" == "sddm" ]]; then
-    enable_service_if_exists "$DM_CHOICE" "false"
+if [[ "${DM_CHOICE:-none}" == "sddm" ]]; then
+    ui_info "Installing custom SDDM theme (minimal-dark)..."
+    sudo mkdir -p /usr/share/sddm/themes/minimal-dark /etc/sddm.conf.d
+    sudo cp -a "$REPO_DIR/configs/sddm/minimal-dark/." /usr/share/sddm/themes/minimal-dark/
+    sudo cp -a "$REPO_DIR/configs/wallpapers/Lady.png" /usr/share/sddm/themes/minimal-dark/background.png
+    printf "[Theme]\nCurrent=minimal-dark\nCursorTheme=Bibata-Modern-Ice\n" | sudo tee /etc/sddm.conf.d/theme.conf >/dev/null
+    ui_ok "SDDM theme installed: /usr/share/sddm/themes/minimal-dark"
+    enable_service_if_exists "sddm" "false"
+elif [[ "${DM_CHOICE:-none}" == "greetd" ]]; then
+    if [[ -f /etc/greetd/config.toml ]]; then
+        sudo cp -a /etc/greetd/config.toml "/etc/greetd/config.toml.bak.${BACKUP_TIMESTAMP}"
+        ui_warn "Backup created: /etc/greetd/config.toml.bak.${BACKUP_TIMESTAMP}"
+    fi
+    sudo mkdir -p /etc/greetd
+    sudo cp -a "$REPO_DIR/configs/greetd/config.toml" /etc/greetd/config.toml
+    ui_ok "greetd + tuigreet configured: /etc/greetd/config.toml"
+    enable_service_if_exists "greetd" "false"
+else
+    ui_info "Display Manager left untouched (keep current / TTY)."
 fi
 
 printf "\n%s%s==================================================%s\n" "$GREEN" "$BOLD" "$RESET"

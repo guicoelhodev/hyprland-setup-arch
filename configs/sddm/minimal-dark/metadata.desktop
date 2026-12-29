@@ -1,0 +1,15 @@
+[SddmGreeterTheme]
+Name=Minimal Dark
+Description=Minimalist flat dark SDDM theme matching Hyprland setup
+Author=guicoelhodev
+Copyright=(c) 2026 guicoelhodev
+License=MIT
+Type=sddm-theme
+Version=1.0
+Website=https://github.com/guicoelhodev/hyprland-setup-arch
+MainScript=Main.qml
+ConfigFile=theme.conf
+TranslationsDirectory=translations
+Theme-Id=minimal-dark
+Theme-API=2.0
+QtVersion=6

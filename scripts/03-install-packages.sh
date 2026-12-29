@@ -49,8 +49,10 @@ if [[ "$INSTALL_SHELL_ZSH" == "true" ]]; then
     pacman_pkgs+=("${shell_pkgs[@]}")
 fi
 
-if [[ "$DM_CHOICE" == "gdm" || "$DM_CHOICE" == "sddm" ]]; then
-    pacman_pkgs+=("$DM_CHOICE")
+if [[ "$DM_CHOICE" == "sddm" ]]; then
+    pacman_pkgs+=("sddm")
+elif [[ "$DM_CHOICE" == "greetd" ]]; then
+    pacman_pkgs+=("greetd-tuigreet")
 fi
 
 # Build AUR package list

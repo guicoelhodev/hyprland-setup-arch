@@ -78,14 +78,14 @@ export INSTALL_SHELL_ZSH
 
 # 7. Display Manager
 ui_choose "Which Display Manager would you like to configure?" \
-    "Keep current / launch from TTY" \
-    "GDM (gdm)" \
-    "SDDM (sddm)"
+    "Keep current / launch from TTY (do not touch existing login manager)" \
+    "SDDM (graphical, custom dark theme with Lady.png)" \
+    "greetd + tuigreet (ultra-light TUI)"
 
 case "$UI_CHOICE_INDEX" in
     1) DM_CHOICE="none" ;;
-    2) DM_CHOICE="gdm" ;;
-    3) DM_CHOICE="sddm" ;;
+    2) DM_CHOICE="sddm" ;;
+    3) DM_CHOICE="greetd" ;;
 esac
 export DM_CHOICE
 

@@ -19,7 +19,7 @@ cd hyprland-setup-arch
 `install.sh` follows a linear **2-phase, 5-step** flow — all questions are asked upfront with a single confirmation before anything runs:
 
 1. **Prerequisites & AUR Helper:** automatically detects `paru` or `yay` (asks which one if both are installed). If neither is installed, offers to install `paru-bin` or `yay-bin` so you can continue.
-2. **Interactive Configuration:** answer all choices at once (GPU, keyboard layout, `syswidget.py`, Waybar `mpris` config for Spotifast, `btop`/`fastfetch`, Zsh + Oh My Posh, Display Manager), review the summary, and confirm once.
+2. **Interactive Configuration:** answer all choices at once (GPU, keyboard layout, `syswidget.py`, Waybar `mpris` config for Spotifast, `btop`/`fastfetch`, Zsh + Oh My Posh, Display Manager: keep current / TTY, themed `SDDM`, or `greetd + tuigreet`), review the summary, and confirm once.
    - *Spotifast note:* the installer only keeps or removes the Waybar `mpris` config — install `spotifast` / `spotifast-bin` separately if you want it.
 3. **Installing Packages:** authenticates `sudo` once and installs all selected official and AUR packages in batch (`--noconfirm`).
 4. **Deploying Dotfiles:** creates `~/wallpapers`, copies bundled wallpapers, and **copies** `configs/` into `$HOME` with **automatic backups** (`*.bak.<timestamp>`) of existing files. Customizations are applied only to the copies in `$HOME`.
@@ -45,6 +45,8 @@ hyprland-setup-arch/
 │   │   ├── waybar/
 │   │   └── zshrc/
 │   ├── .zshrc              # Sanitized modular Zsh loader
+│   ├── greetd/             # greetd + tuigreet configuration
+│   ├── sddm/minimal-dark/  # Custom Qt6 dark SDDM theme (Lady.png)
 │   └── wallpapers/         # Bundled wallpapers (Lady.png, Anime-Purple-Eyes.png)
 ├── packages/               # Package lists (pacman & AUR)
 │   ├── aur.txt
