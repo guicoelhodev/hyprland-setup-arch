@@ -1,0 +1,3 @@
+# Utilitários opcionais de terminal
+btop
+fastfetch

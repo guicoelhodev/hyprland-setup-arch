@@ -1,0 +1,3 @@
+# Utilitários userspace NVIDIA (instale também nvidia-open ou nvidia-dkms conforme seu kernel)
+nvidia-utils
+libva-nvidia-driver

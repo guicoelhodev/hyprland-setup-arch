@@ -1,0 +1,5 @@
+# Shell e ferramentas opcionais
+zsh
+fzf
+eza
+neovim

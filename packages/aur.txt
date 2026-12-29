@@ -1,0 +1,3 @@
+# Pacotes AUR obrigatórios
+grimblast-git
+bibata-cursor-theme

@@ -1,0 +1,3 @@
+# Drivers userspace AMD (VA-API já está incluído no pacote mesa)
+mesa
+vulkan-radeon
