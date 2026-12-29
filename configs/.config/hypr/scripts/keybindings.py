@@ -187,23 +187,6 @@ window {
     font-size: 10px;
 }
 
-.kb-close-btn {
-    background-color: rgba(36, 40, 59, 0.78);
-    color: #565f89;
-    border: none;
-    border-radius: 6px;
-    padding: 3px 8px;
-    font-size: 13px;
-    min-width: 24px;
-    min-height: 24px;
-    transition: background-color 150ms ease, color 150ms ease;
-}
-
-.kb-close-btn:hover {
-    background-color: rgba(247, 118, 142, 0.2);
-    color: #f7768e;
-}
-
 .kb-sep {
     background-color: #292e42;
     min-height: 1px;
@@ -368,12 +351,6 @@ class KeybindingsApp(Gtk.Application):
         header_text.append(lbl_title)
         header_text.append(lbl_sub)
         header.append(header_text)
-
-        btn_close = Gtk.Button(label="×")
-        btn_close.add_css_class("kb-close-btn")
-        btn_close.set_valign(Gtk.Align.CENTER)
-        btn_close.connect("clicked", lambda _b: self.quit())
-        header.append(btn_close)
 
         card.append(header)
 
