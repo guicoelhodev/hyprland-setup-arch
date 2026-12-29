@@ -24,7 +24,7 @@ A minimalist, flat, zero-gap **Hyprland** desktop for **Arch Linux** — with a 
 - **Automatic AUR helper handling:** detects `paru` or `yay` automatically; if neither is installed, it offers to install `paru-bin` or `yay-bin` for you.
 - **Safe on existing setups:** every existing folder in `~/.config` is backed up as `*.bak.<timestamp>` before copying, and you can choose to leave your current login manager untouched.
 - **AMD & NVIDIA ready:** picks the right userspace drivers and toggles NVIDIA environment variables in `hyprland.lua` automatically.
-- **Custom GTK4 widgets:** sleek Tokyo Night desktop system monitor (`syswidget.py`), calendar popover, Spotifast media popover, and a **searchable keybindings cheatsheet** right from the blue dot (`●`) next to the Waybar clock.
+- **Custom GTK4 widgets:** sleek Tokyo Night desktop system monitor (`syswidget.py`), calendar popover, Spotifast media popover, and a **searchable keybindings cheatsheet** right from the dot (`●`) next to the Waybar clock.
 - **Optional custom login screen:** includes a matching Qt6 dark **SDDM** theme (`Lady.png` + `#0d0f12`/`#a6e3ff`) and an ultra-light **`greetd + tuigreet`** TUI option.
 
 ---
@@ -83,7 +83,7 @@ cd hyprland-setup-arch
 
 ## Essential Shortcuts
 
-Click the **blue dot (`●`)** next to the clock on Waybar anytime to open the searchable floating cheatsheet, or browse the full table in [docs/keybindings.md](docs/keybindings.md).
+Click the **dot (`●`)** next to the clock on Waybar anytime to open the searchable floating cheatsheet, or browse the full table in [docs/keybindings.md](docs/keybindings.md).
 
 | Shortcut | Action |
 | :--- | :--- |

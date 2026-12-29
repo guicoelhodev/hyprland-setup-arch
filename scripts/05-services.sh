@@ -68,4 +68,4 @@ fi
 printf "\n%sNext steps:%s\n" "$BOLD" "$RESET"
 printf "  1. Default wallpapers (%sLady.png%s and %sAnime-Purple-Eyes.png%s) were copied to %s~/wallpapers/%s — press %sSuper + W%s to switch.\n" "$CYAN" "$RESET" "$CYAN" "$RESET" "$CYAN" "$RESET" "$CYAN" "$RESET"
 printf "  2. Log out (or reboot) and select %sHyprland%s.\n" "$CYAN" "$RESET"
-printf "  3. See %sdocs/keybindings.md%s (or click the blue dot next to the clock) for shortcuts.\n\n" "$CYAN" "$RESET"
+printf "  3. See %sdocs/keybindings.md%s (or click the dot next to the clock) for shortcuts.\n\n" "$CYAN" "$RESET"
