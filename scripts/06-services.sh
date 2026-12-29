@@ -45,6 +45,6 @@ if (( BACKUPS_CREATED > 0 )); then
 fi
 
 printf "\n%sPróximos passos:%s\n" "$BOLD" "$RESET"
-printf "  1. Coloque suas imagens em %s~/wallpapers/%s (padrão esperado: %s~/wallpapers/Lady.png%s) ou use %sSuper + W%s.\n" "$CYAN" "$RESET" "$CYAN" "$RESET" "$CYAN" "$RESET"
+printf "  1. Os wallpapers padrão (%sLady.png%s e %sAnime-Purple-Eyes.png%s) já foram copiados para %s~/wallpapers/%s — use %sSuper + W%s para alternar.\n" "$CYAN" "$RESET" "$CYAN" "$RESET" "$CYAN" "$RESET" "$CYAN" "$RESET"
 printf "  2. Reinicie a sessão (ou o sistema) e selecione %sHyprland%s.\n" "$CYAN" "$RESET"
 printf "  3. Consulte %sdocs/keybindings.md%s para ver todos os atalhos.\n\n" "$CYAN" "$RESET"

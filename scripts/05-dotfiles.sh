@@ -6,6 +6,13 @@ ui_step 5 6 "Aplicação dos Dotfiles"
 mkdir -p "$HOME/wallpapers"
 ui_ok "Pasta garantida: $HOME/wallpapers"
 
+for wall in "$REPO_DIR/configs/wallpapers/"*; do
+    if [[ -f "$wall" ]]; then
+        cp -a "$wall" "$HOME/wallpapers/"
+        ui_ok "Wallpaper copiado: $HOME/wallpapers/$(basename "$wall")"
+    fi
+done
+
 # Módulos obrigatórios
 required_dirs=(
     "hypr"

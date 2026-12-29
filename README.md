@@ -81,7 +81,7 @@ Consulte a referência completa em [docs/keybindings.md](docs/keybindings.md).
 
 ## Pós-instalação
 
-- Coloque seus papéis de parede em `~/wallpapers/` (o padrão apontado em `hyprpaper.conf` e `hyprlock.conf` é `~/wallpapers/Lady.png`) ou use `Super + W` para escolher outro.
+- Os wallpapers `Lady.png` (padrão) e `Anime-Purple-Eyes.png` são copiados automaticamente para `~/wallpapers/`. Use `Super + W` para alternar entre eles ou adicionar os seus.
 - Para GPU **NVIDIA**, certifique-se de ter o driver de kernel adequado (`nvidia-open` ou `nvidia-dkms`) instalado para o seu kernel.
 - Reinicie a sessão e selecione **Hyprland**.
 
