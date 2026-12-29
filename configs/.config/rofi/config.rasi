@@ -1,0 +1,78 @@
+configuration {
+    modi: "drun,run";
+    show-icons: false;
+    display-drun: "app";
+    display-run: "run";
+    drun-display-format: "{name}";
+    font: "JetBrainsMono Nerd Font 12";
+
+    /* Vim navigation (Ctrl + h/j/k/l) */
+    kb-remove-char-back: "BackSpace,Shift+BackSpace";
+    kb-remove-to-eol: "";
+    kb-accept-entry: "Control+m,Return,KP_Enter";
+    kb-mode-complete: "";
+    kb-row-left: "Control+Page_Up,Control+h";
+    kb-row-right: "Control+Page_Down,Control+l";
+    kb-row-up: "Up,Control+p,Control+k";
+    kb-row-down: "Down,Control+n,Control+j";
+}
+
+@theme "/dev/null"
+
+* {
+    background-color: #0d0f12;
+    text-color: #e6edf3;
+    margin: 0;
+    padding: 0;
+    border-radius: 0;
+}
+
+window {
+    width: 480px;
+    border: 1px solid;
+    border-color: #a6e3ff;
+    background-color: #0d0f12;
+}
+
+mainbox {
+    padding: 12px;
+}
+
+inputbar {
+    padding: 8px 10px;
+    border: 1px solid;
+    border-color: #2a2f3a;
+    margin: 0 0 10px 0;
+    children: [prompt, entry];
+}
+
+prompt {
+    text-color: #a6e3ff;
+    margin: 0 10px 0 0;
+}
+
+entry {
+    placeholder: "search...";
+    placeholder-color: #6e7681;
+}
+
+listview {
+    lines: 8;
+    columns: 1;
+    fixed-height: true;
+    dynamic: false;
+}
+
+element {
+    padding: 6px 10px;
+}
+
+element selected {
+    background-color: #a6e3ff;
+    text-color: #0d0f12;
+}
+
+element-text {
+    background-color: transparent;
+    text-color: inherit;
+}
