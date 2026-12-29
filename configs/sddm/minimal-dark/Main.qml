@@ -49,7 +49,7 @@ Rectangle {
         source: bgImage
         anchors.fill: bgImage
         blurEnabled: true
-        blur: 0.45
+        blur: 0.35
         blurMax: 32
         autoPaddingEnabled: false
     }
@@ -57,7 +57,7 @@ Rectangle {
     Rectangle {
         anchors.fill: parent
         color: "#0d0f12"
-        opacity: 0.58
+        opacity: 0.62
     }
 
     // Live clock updater
@@ -76,7 +76,7 @@ Rectangle {
     // Centered clock + login form
     ColumnLayout {
         anchors.centerIn: parent
-        spacing: 10
+        spacing: 12
         width: 300
 
         Text {
@@ -85,16 +85,16 @@ Rectangle {
             text: Qt.formatTime(new Date(), "HH:mm")
             color: root.fgColor
             font.family: root.fontName
-            font.pixelSize: 64
-            font.weight: Font.Bold
+            font.pixelSize: 60
+            font.weight: Font.DemiBold
         }
 
         Text {
             id: dateLabel
             Layout.alignment: Qt.AlignHCenter
-            Layout.bottomMargin: 24
+            Layout.bottomMargin: 28
             text: Qt.formatDate(new Date(), "dddd, MMMM d")
-            color: root.mutedColor
+            color: "#c9d1d9"
             font.family: root.fontName
             font.pixelSize: 14
         }
@@ -103,9 +103,13 @@ Rectangle {
         ComboBox {
             id: userBox
             Layout.fillWidth: true
-            height: 44
+            Layout.preferredHeight: 42
+            Layout.minimumHeight: 42
+            Layout.maximumHeight: 42
             model: userModel
             textRole: "name"
+            focusPolicy: Qt.ClickFocus
+            activeFocusOnTab: true
             currentIndex: (userModel && userModel.lastIndex >= 0 && userModel.lastIndex < userModel.count) ? userModel.lastIndex : 0
             KeyNavigation.tab: passField
             KeyNavigation.down: passField
@@ -194,7 +198,9 @@ Rectangle {
         // Password input
         Rectangle {
             Layout.fillWidth: true
-            height: 44
+            Layout.preferredHeight: 42
+            Layout.minimumHeight: 42
+            Layout.maximumHeight: 42
             color: root.bgColor
             border.width: 1
             border.color: passField.activeFocus ? root.accentColor : root.borderColor
@@ -225,7 +231,6 @@ Rectangle {
                     color: root.mutedColor
                     font.family: root.fontName
                     font.pixelSize: 13
-                    font.italic: true
                     visible: passField.text.length === 0
                 }
             }
@@ -235,25 +240,26 @@ Rectangle {
         Button {
             id: loginBtn
             Layout.fillWidth: true
-            Layout.topMargin: 4
-            height: 40
+            Layout.topMargin: 6
+            Layout.preferredHeight: 40
+            Layout.minimumHeight: 40
+            Layout.maximumHeight: 40
             text: "Login"
             onClicked: root.attemptLogin()
 
             contentItem: Text {
                 text: loginBtn.text
-                color: loginBtn.hovered || loginBtn.activeFocus ? root.bgColor : root.accentColor
+                color: root.bgColor
                 font.family: root.fontName
                 font.pixelSize: 13
-                font.weight: Font.DemiBold
+                font.weight: Font.Bold
                 horizontalAlignment: Text.AlignHCenter
                 verticalAlignment: Text.AlignVCenter
             }
 
             background: Rectangle {
-                color: loginBtn.hovered || loginBtn.activeFocus ? root.accentColor : root.bgColor
-                border.width: 1
-                border.color: root.accentColor
+                color: loginBtn.hovered || loginBtn.activeFocus ? "#c9efff" : root.accentColor
+                border.width: 0
                 radius: 0
             }
         }
@@ -296,8 +302,10 @@ Rectangle {
                 model: sessionModel
                 textRole: "name"
                 currentIndex: (sessionModel && sessionModel.lastIndex >= 0) ? sessionModel.lastIndex : 0
-                implicitWidth: 200
-                implicitHeight: 32
+                Layout.preferredWidth: 200
+                Layout.preferredHeight: 32
+                Layout.minimumHeight: 32
+                Layout.maximumHeight: 32
 
                 contentItem: Text {
                     leftPadding: 10
@@ -377,7 +385,9 @@ Rectangle {
             Button {
                 id: rebootBtn
                 text: "󰜉  Reboot"
-                height: 32
+                Layout.preferredHeight: 32
+                Layout.minimumHeight: 32
+                Layout.maximumHeight: 32
                 onClicked: sddm.reboot()
                 enabled: sddm.canReboot
 
@@ -403,7 +413,9 @@ Rectangle {
             Button {
                 id: shutdownBtn
                 text: "󰐥  Shutdown"
-                height: 32
+                Layout.preferredHeight: 32
+                Layout.minimumHeight: 32
+                Layout.maximumHeight: 32
                 onClicked: sddm.powerOff()
                 enabled: sddm.canPowerOff
 
