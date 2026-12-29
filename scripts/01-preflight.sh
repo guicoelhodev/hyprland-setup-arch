@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Step 1: Preflight checks and required AUR helper selection
 
-ui_step 1 6 "Prerequisites & AUR Helper"
+ui_step 1 5 "Prerequisites & AUR Helper"
 
 if [[ "$EUID" -eq 0 ]]; then
     ui_error "Do not run this installer as root. Run it as your regular user."

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Step 6: systemd services and final summary
+# Step 5: systemd services and final summary
 
-ui_step 6 6 "Services & Summary"
+ui_step 5 5 "Services & Summary"
 
 enable_service_if_exists() {
     local svc="$1"

@@ -17,20 +17,13 @@ cd hyprland-setup-arch
 ./install.sh
 ```
 
-`install.sh` guides you through 6 interactive steps:
+`install.sh` follows a linear **2-phase, 5-step** flow — all questions are asked upfront with a single confirmation before anything runs:
 
 1. **Prerequisites & AUR Helper:** choose between `paru` and `yay` and verify it is installed (aborts otherwise).
-2. **GPU (AMD / NVIDIA / Hybrid / Intel):** installs the appropriate userspace drivers and adjusts environment variables in `hyprland.lua`.
-3. **Core Packages:** installs official packages (`packages/core.txt`) via `pacman` and required AUR packages (`packages/aur.txt`).
-4. **Preferences & Optional Modules:**
-   - Keyboard layout (`us-intl` or `br-abnt2`)
-   - Desktop system monitor widget (`syswidget.py`)
-   - Waybar `mpris` module for **Spotifast** (`https://spotifast.rocks`, a native lightweight Spotify client on the AUR), with an option to install it right away
-   - Terminal utilities (`btop` and `fastfetch`)
-   - **Zsh + Oh My Posh** (`zsh`, `fzf`, `eza`, `neovim`, `oh-my-posh-bin`)
-   - Display Manager (`GDM`, `SDDM`, or keep current / TTY)
-5. **Dotfiles:** creates `~/wallpapers`, copies bundled wallpapers, and **copies** `configs/` into `$HOME` with **automatic backups** (`*.bak.<timestamp>`) of existing files. Customizations are applied only to the copies in `$HOME`.
-6. **Services:** enables `NetworkManager`, `bluetooth`, and the selected Display Manager, then prints a summary.
+2. **Interactive Configuration:** answer all choices at once (GPU, keyboard layout, `syswidget.py`, Waybar `mpris`/Spotifast, `btop`/`fastfetch`, Zsh + Oh My Posh, Display Manager), review the summary, and confirm once.
+3. **Installing Packages:** authenticates `sudo` once and installs all selected official and AUR packages in batch (`--noconfirm`).
+4. **Deploying Dotfiles:** creates `~/wallpapers`, copies bundled wallpapers, and **copies** `configs/` into `$HOME` with **automatic backups** (`*.bak.<timestamp>`) of existing files. Customizations are applied only to the copies in `$HOME`.
+5. **Services & Summary:** enables `NetworkManager`, `bluetooth`, and the selected Display Manager, then prints a summary.
 
 ## Repository Structure
 
@@ -65,11 +58,10 @@ hyprland-setup-arch/
 │   │   ├── backup.sh
 │   │   └── ui.sh
 │   ├── 01-preflight.sh
-│   ├── 02-gpu.sh
-│   ├── 03-packages.sh
-│   ├── 04-optional.sh
-│   ├── 05-dotfiles.sh
-│   └── 06-services.sh
+│   ├── 02-configure.sh
+│   ├── 03-install-packages.sh
+│   ├── 04-dotfiles.sh
+│   └── 05-services.sh
 ├── docs/
 │   └── keybindings.md      # Complete Hyprland keybindings reference
 └── README.md

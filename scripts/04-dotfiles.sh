@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Step 5: Deploy dotfiles (copy with automatic backups) and apply customizations
+# Step 4: Deploy dotfiles (copy with automatic backups) and apply customizations
 
-ui_step 5 6 "Deploying Dotfiles"
+ui_step 4 5 "Deploying Dotfiles"
 
 mkdir -p "$HOME/wallpapers"
 ui_ok "Directory ready: $HOME/wallpapers"
