@@ -4,8 +4,8 @@
     "height": 28,
     "spacing": 0,
     "modules-left": ["hyprland/workspaces"],
-    "modules-center": ["clock"],
-    "modules-right": ["pulseaudio", "mpris", "tray", "network", "battery", "custom/keybindings", "custom/power"],
+    "modules-center": ["clock", "custom/keybindings"],
+    "modules-right": ["pulseaudio", "mpris", "tray", "network", "battery", "custom/power"],
     "hyprland/workspaces": {
         "format": "{name}",
         "on-click": "activate",

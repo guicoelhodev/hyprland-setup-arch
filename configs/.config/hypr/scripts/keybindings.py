@@ -55,172 +55,238 @@ import gi
 
 gi.require_version("Gtk", "4.0")
 gi.require_version("Gdk", "4.0")
+gi.require_version("GdkPixbuf", "2.0")
 gi.require_version("GLibUnix", "2.0")
 gi.require_version("Gtk4LayerShell", "1.0")
-from gi.repository import Gdk, GLib, GLibUnix, Gtk, Gtk4LayerShell
+from gi.repository import Gdk, GdkPixbuf, GLib, GLibUnix, Gtk, Gtk4LayerShell
 
+# ---------------------------------------------------------------------------
+# Crisp Lucide-style SVG Icon
+# ---------------------------------------------------------------------------
+KEYBOARD_SVG = (
+    '<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" '
+    'fill="none" stroke="{color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+    '<rect x="2" y="4" width="20" height="16" rx="2" fill="{color}" fill-opacity="0.14"/>'
+    '<path d="M6 8h.001M10 8h.001M14 8h.001M18 8h.001"/>'
+    '<path d="M8 12h.001M12 12h.001M16 12h.001"/>'
+    '<path d="M7 16h10"/>'
+    '</svg>'
+)
+
+
+def make_keyboard_icon(color: str = "#7aa2f7", size: int = 16) -> Gtk.Image:
+    loader = GdkPixbuf.PixbufLoader.new_with_type("svg")
+    loader.write(KEYBOARD_SVG.format(color=color).encode("utf-8"))
+    loader.close()
+    texture = Gdk.Texture.new_for_pixbuf(loader.get_pixbuf())
+    img = Gtk.Image.new_from_paintable(texture)
+    img.set_pixel_size(size)
+    img.set_valign(Gtk.Align.CENTER)
+    return img
+
+
+# ---------------------------------------------------------------------------
+# Keybindings Data (category, accent css class, items)
+# ---------------------------------------------------------------------------
 KEYBINDINGS = [
     (
         "Apps & Utilitários",
+        "accent-blue",
         [
-            ("Super + Enter", "Terminal kitty"),
-            ("Super + D", "Launcher rofi"),
-            ("Super + B", "Mostrar/ocultar Waybar"),
-            ("Super + E", "Gerenciador de arquivos yazi"),
-            ("Super + V", "Histórico clipboard"),
-            ("Super + W", "Seletor de wallpaper"),
-            ("Super + Shift + S", "Print de área"),
-            ("Super + N", "Filtro luz noturna"),
+            ("Terminal kitty", "Super + Enter"),
+            ("Launcher rofi", "Super + D"),
+            ("Mostrar/ocultar Waybar", "Super + B"),
+            ("Gerenciador de arquivos yazi", "Super + E"),
+            ("Histórico clipboard", "Super + V"),
+            ("Seletor de wallpaper", "Super + W"),
+            ("Print de área", "Super + Shift + S"),
+            ("Filtro luz noturna", "Super + N"),
         ],
     ),
     (
         "Sessão",
+        "accent-red",
         [
-            ("Super + Shift + Esc", "Bloquear tela"),
-            ("Super + Shift + E", "Menu de energia"),
+            ("Bloquear tela", "Super + Shift + Esc"),
+            ("Menu de energia", "Super + Shift + E"),
         ],
     ),
     (
         "Janelas & Mouse",
+        "accent-purple",
         [
-            ("Super + Q", "Fechar janela"),
-            ("Super + F", "Tela cheia"),
-            ("Super + M", "Maximizar"),
-            ("Super + T", "Alternar flutuante"),
-            ("Super + Shift + I", "Alternar split"),
-            ("Super + Botão Esq.", "Mover janela"),
-            ("Super + Botão Dir.", "Redimensionar"),
+            ("Fechar janela", "Super + Q"),
+            ("Tela cheia", "Super + F"),
+            ("Maximizar", "Super + M"),
+            ("Alternar flutuante", "Super + T"),
+            ("Alternar split", "Super + Shift + I"),
+            ("Mover janela", "Super + Botão Esq."),
+            ("Redimensionar", "Super + Botão Dir."),
         ],
     ),
     (
         "Navegação Vim",
+        "accent-green",
         [
-            ("Super + H/J/K/L", "Mover foco"),
-            ("Super + Ctrl/Alt + H/J/K/L", "Trocar janela"),
-            ("Super + Shift + H/J/K/L", "Redimensionar janela"),
+            ("Mover foco", "Super + H/J/K/L"),
+            ("Trocar janela", "Super + Ctrl/Alt + H/J/K/L"),
+            ("Redimensionar janela", "Super + Shift + H/J/K/L"),
         ],
     ),
     (
         "Workspaces",
+        "accent-cyan",
         [
-            ("Super + 1..9, 0", "Ir para workspace 1..10"),
-            ("Super + Shift + 1..9, 0", "Mover janela para workspace"),
+            ("Ir para workspace 1..10", "Super + 1..9, 0"),
+            ("Mover janela para workspace", "Super + Shift + 1..9, 0"),
         ],
     ),
     (
         "Hardware",
+        "accent-yellow",
         [
-            ("Volume +/- / Mute / Mic", "Áudio wpctl"),
-            ("Brilho +/-", "Brilho brightnessctl"),
-            ("Play / Pause / Next / Prev", "Mídia playerctl"),
+            ("Áudio wpctl", "Volume +/- / Mute / Mic"),
+            ("Brilho brightnessctl", "Brilho +/-"),
+            ("Mídia playerctl", "Play / Pause / Next / Prev"),
         ],
     ),
 ]
 
+# ---------------------------------------------------------------------------
+# Tokyo Night Palette & CSS (matching syswidget.py)
+# ---------------------------------------------------------------------------
 CSS = b"""
 window {
-    background-color: #0d0f12;
-    color: #e6edf3;
-    border: 1px solid #a6e3ff;
-    border-radius: 0px;
-    font-family: "JetBrainsMono Nerd Font", monospace;
+    background-color: transparent;
+    color: #c0caf5;
+    font-family: "FiraCode Nerd Font", "JetBrainsMono Nerd Font", monospace;
     font-size: 12px;
 }
 
-.kb-root {
+.kb-card {
+    background-color: rgba(26, 27, 38, 0.94);
+    border: 1px solid #414868;
+    border-radius: 12px;
     padding: 14px 16px;
 }
 
+.header-icon-chip {
+    background-color: rgba(122, 162, 247, 0.14);
+    border-radius: 8px;
+    padding: 5px;
+}
+
 .kb-title {
-    color: #e6edf3;
-    font-size: 14px;
+    color: #c0caf5;
+    font-size: 13px;
     font-weight: 700;
 }
 
 .kb-subtitle {
-    color: #8b949e;
-    font-size: 11px;
+    color: #565f89;
+    font-size: 10px;
 }
 
 .kb-close-btn {
-    background-color: #161b22;
-    color: #8b949e;
-    border: 1px solid #2a2f3a;
-    border-radius: 0px;
+    background-color: rgba(36, 40, 59, 0.78);
+    color: #565f89;
+    border: none;
+    border-radius: 6px;
     padding: 3px 8px;
-    font-size: 12px;
-    min-height: 0px;
+    font-size: 13px;
+    min-width: 24px;
+    min-height: 24px;
+    transition: background-color 150ms ease, color 150ms ease;
 }
 
 .kb-close-btn:hover {
-    background-color: #ff7b72;
-    color: #0d0f12;
-    border-color: #ff7b72;
+    background-color: rgba(247, 118, 142, 0.2);
+    color: #f7768e;
 }
 
 .kb-sep {
-    background-color: #2a2f3a;
+    background-color: #292e42;
     min-height: 1px;
     margin: 10px 0px;
 }
 
 .kb-search {
-    background-color: #161b22;
-    color: #e6edf3;
-    border: 1px solid #2a2f3a;
-    border-radius: 0px;
-    padding: 6px 10px;
+    background-color: rgba(36, 40, 59, 0.78);
+    color: #c0caf5;
+    border: 1px solid #292e42;
+    border-radius: 8px;
+    padding: 4px 10px;
     margin-bottom: 10px;
-    font-size: 12px;
+    min-height: 30px;
+    font-size: 11px;
+    transition: border-color 150ms ease;
 }
 
 .kb-search:focus {
-    border-color: #a6e3ff;
+    border-color: #7aa2f7;
+}
+
+.kb-section {
+    background-color: rgba(36, 40, 59, 0.45);
+    border: 1px solid #292e42;
+    border-radius: 8px;
+    padding: 8px 10px;
+    margin-bottom: 8px;
 }
 
 .kb-section-title {
-    color: #a6e3ff;
-    font-size: 11px;
+    font-size: 10px;
     font-weight: 700;
-    margin-top: 8px;
-    margin-bottom: 4px;
+    letter-spacing: 0.4px;
+    margin-bottom: 5px;
 }
 
-.kb-section-title-first {
-    margin-top: 0px;
-}
+.accent-blue { color: #7aa2f7; }
+.accent-purple { color: #bb9af7; }
+.accent-cyan { color: #7dcfff; }
+.accent-green { color: #9ece6a; }
+.accent-yellow { color: #e0af68; }
+.accent-red { color: #f7768e; }
 
 .kb-row {
     padding: 3px 0px;
 }
 
-.kb-key {
-    background-color: #161b22;
-    color: #e6edf3;
-    border: 1px solid #2a2f3a;
-    padding: 2px 8px;
+.kb-desc {
+    color: #a9b1d6;
     font-size: 11px;
 }
 
-.kb-desc {
-    color: #c9d1d9;
+.kb-key {
+    background-color: #1a1b26;
+    color: #c0caf5;
+    border: 1px solid #3b4261;
+    border-radius: 6px;
+    padding: 2px 8px;
     font-size: 11px;
+    font-weight: 600;
 }
 
 .kb-empty {
-    color: #8b949e;
+    color: #565f89;
     font-size: 11px;
-    padding: 16px 0px;
+    padding: 20px 0px;
+}
+
+scrollbar {
+    background-color: transparent;
+    border: none;
 }
 
 scrollbar slider {
-    background-color: #2a2f3a;
-    border-radius: 0px;
+    background-color: #3b4261;
+    border-radius: 4px;
     min-width: 4px;
+    margin-left: 4px;
 }
 
 scrollbar slider:hover {
-    background-color: #a6e3ff;
+    background-color: #7aa2f7;
 }
 """
 
@@ -266,35 +332,42 @@ class KeybindingsApp(Gtk.Application):
         win.set_title("Atalhos do Hyprland")
         win.set_resizable(False)
         win.set_decorated(False)
-        win.set_default_size(520, 520)
+        win.set_default_size(500, 540)
         self.win = win
 
         Gtk4LayerShell.init_for_window(win)
         Gtk4LayerShell.set_layer(win, Gtk4LayerShell.Layer.OVERLAY)
         Gtk4LayerShell.set_namespace(win, "waybar-keybindings")
         Gtk4LayerShell.set_anchor(win, Gtk4LayerShell.Edge.TOP, True)
-        Gtk4LayerShell.set_anchor(win, Gtk4LayerShell.Edge.RIGHT, True)
         Gtk4LayerShell.set_margin(win, Gtk4LayerShell.Edge.TOP, 6)
-        Gtk4LayerShell.set_margin(win, Gtk4LayerShell.Edge.RIGHT, 8)
         Gtk4LayerShell.set_keyboard_mode(win, Gtk4LayerShell.KeyboardMode.ON_DEMAND)
 
-        root = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=0)
-        root.add_css_class("kb-root")
-        root.set_size_request(520, 520)
-        win.set_child(root)
+        card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=0)
+        card.add_css_class("kb-card")
+        card.set_size_request(500, 540)
+        win.set_child(card)
 
-        header = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
-        header_left = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2)
-        header_left.set_hexpand(True)
+        header = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10)
+        header.set_valign(Gtk.Align.CENTER)
+
+        icon_chip = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL)
+        icon_chip.add_css_class("header-icon-chip")
+        icon_chip.set_valign(Gtk.Align.CENTER)
+        icon_chip.append(make_keyboard_icon("#7aa2f7", 16))
+        header.append(icon_chip)
+
+        header_text = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=1)
+        header_text.set_hexpand(True)
+        header_text.set_valign(Gtk.Align.CENTER)
 
         lbl_title = Gtk.Label(label="Atalhos do Hyprland", xalign=0)
         lbl_title.add_css_class("kb-title")
-        lbl_sub = Gtk.Label(label="Super = tecla Windows", xalign=0)
+        lbl_sub = Gtk.Label(label="Super = tecla Windows · Esc para fechar", xalign=0)
         lbl_sub.add_css_class("kb-subtitle")
 
-        header_left.append(lbl_title)
-        header_left.append(lbl_sub)
-        header.append(header_left)
+        header_text.append(lbl_title)
+        header_text.append(lbl_sub)
+        header.append(header_text)
 
         btn_close = Gtk.Button(label="×")
         btn_close.add_css_class("kb-close-btn")
@@ -302,49 +375,51 @@ class KeybindingsApp(Gtk.Application):
         btn_close.connect("clicked", lambda _b: self.quit())
         header.append(btn_close)
 
-        root.append(header)
+        card.append(header)
 
         sep = Gtk.Separator(orientation=Gtk.Orientation.HORIZONTAL)
         sep.add_css_class("kb-sep")
-        root.append(sep)
+        card.append(sep)
 
         search = Gtk.Entry()
         search.set_placeholder_text("filtrar atalho...")
         search.add_css_class("kb-search")
         search.connect("changed", self._on_search_changed)
-        root.append(search)
+        card.append(search)
 
         scrolled = Gtk.ScrolledWindow()
         scrolled.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC)
         scrolled.set_vexpand(True)
-        root.append(scrolled)
+        card.append(scrolled)
 
-        content = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
+        content = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=0)
         scrolled.set_child(content)
 
-        for idx, (category, items) in enumerate(KEYBINDINGS):
+        for category, accent_class, items in KEYBINDINGS:
             section_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2)
+            section_box.add_css_class("kb-section")
+
             cat_label = Gtk.Label(label=category.upper(), xalign=0)
             cat_label.add_css_class("kb-section-title")
-            if idx == 0:
-                cat_label.add_css_class("kb-section-title-first")
+            cat_label.add_css_class(accent_class)
             section_box.append(cat_label)
 
             rows = []
-            for keys, desc in items:
+            for desc, keys in items:
                 row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=12)
                 row.add_css_class("kb-row")
-
-                lbl_key = Gtk.Label(label=keys, xalign=0)
-                lbl_key.add_css_class("kb-key")
-                lbl_key.set_size_request(210, -1)
 
                 lbl_desc = Gtk.Label(label=desc, xalign=0)
                 lbl_desc.add_css_class("kb-desc")
                 lbl_desc.set_hexpand(True)
+                lbl_desc.set_valign(Gtk.Align.CENTER)
 
-                row.append(lbl_key)
+                lbl_key = Gtk.Label(label=keys, xalign=0.5)
+                lbl_key.add_css_class("kb-key")
+                lbl_key.set_valign(Gtk.Align.CENTER)
+
                 row.append(lbl_desc)
+                row.append(lbl_key)
                 section_box.append(row)
                 rows.append((row, f"{keys} {desc} {category}".lower()))
 
