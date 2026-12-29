@@ -1,0 +1,38 @@
+"$schema" = "https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json"
+version = 3
+final_space = true
+
+[[blocks]]
+type = "prompt"
+alignment = "left"
+
+[[blocks.segments]]
+type = "path"
+style = "plain"
+foreground = "#a6e3ff"
+template = "{{ .Path }} "
+
+[blocks.segments.properties]
+style = "folder"
+
+[[blocks.segments]]
+type = "git"
+style = "plain"
+foreground = "#7ee787"
+foreground_templates = [
+  "{{ if or (.Working.Changed) (.Staging.Changed) }}#e3b341{{ end }}"
+]
+template = "{{ .HEAD }}{{ if or (.Working.Changed) (.Staging.Changed) }}*{{ end }} "
+
+[blocks.segments.properties]
+fetch_status = true
+branch_icon = ""
+
+[[blocks.segments]]
+type = "text"
+style = "plain"
+foreground = "#a6e3ff"
+foreground_templates = [
+  "{{ if gt .Code 0 }}#ff7b72{{ end }}"
+]
+template = "❯"
