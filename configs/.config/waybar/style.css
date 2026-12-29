@@ -1,0 +1,96 @@
+* {
+    border: none;
+    border-radius: 0;
+    font-family: "JetBrainsMono Nerd Font", monospace;
+    font-size: 12px;
+    min-height: 0;
+}
+
+window#waybar {
+    background-color: #0d0f12;
+    color: #e6edf3;
+    border-bottom: 1px solid #2a2f3a;
+}
+
+#workspaces button {
+    padding: 0 10px;
+    background-color: transparent;
+    color: #8b949e;
+    border-bottom: 2px solid transparent;
+}
+
+#workspaces button:hover {
+    background-color: #161b22;
+    color: #e6edf3;
+}
+
+#workspaces button.active {
+    color: #a6e3ff;
+    border-bottom: 2px solid #a6e3ff;
+}
+
+#workspaces button.urgent {
+    color: #ff7b72;
+}
+
+#clock {
+    color: #e6edf3;
+    font-weight: 600;
+    padding: 0 10px;
+}
+
+#clock:hover {
+    background-color: #161b22;
+    color: #a6e3ff;
+}
+
+#mpris {
+    color: #9ece6a;
+    font-size: 14px;
+    padding: 0 8px;
+    margin: 0;
+}
+
+#mpris.paused {
+    color: #565f89;
+}
+
+#mpris:hover {
+    color: #7aa2f7;
+}
+
+#tray,
+#pulseaudio,
+#network,
+#battery,
+#custom-power {
+    padding: 0 8px;
+    margin: 0;
+    color: #c9d1d9;
+}
+
+#network,
+#custom-power {
+    font-size: 14px;
+}
+
+#custom-power {
+    padding-right: 12px;
+}
+
+#pulseaudio.muted,
+#network.disconnected {
+    color: #8b949e;
+}
+
+#battery.warning:not(.charging) {
+    color: #e3b341;
+}
+
+#battery.critical:not(.charging) {
+    color: #ff7b72;
+}
+
+#custom-power:hover {
+    color: #ff7b72;
+}
