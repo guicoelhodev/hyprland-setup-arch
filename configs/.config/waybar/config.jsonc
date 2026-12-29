@@ -5,7 +5,7 @@
     "spacing": 0,
     "modules-left": ["hyprland/workspaces"],
     "modules-center": ["clock"],
-    "modules-right": ["pulseaudio", "mpris", "tray", "network", "battery", "custom/power"],
+    "modules-right": ["pulseaudio", "mpris", "tray", "network", "battery", "custom/keybindings", "custom/power"],
     "hyprland/workspaces": {
         "format": "{name}",
         "on-click": "activate",
@@ -56,6 +56,12 @@
         "icon-size": 13,
         "spacing": 8,
         "ignore-list": ["spotifast", "Spotifast"]
+    },
+    "custom/keybindings": {
+        "format": "●",
+        "tooltip": true,
+        "tooltip-format": "Atalhos do Hyprland",
+        "on-click": "~/.config/hypr/scripts/keybindings.py"
     },
     "custom/power": {
         "format": "󰐥",
