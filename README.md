@@ -6,21 +6,21 @@ Personal guide, *dotfiles*, and interactive **pure-Bash** installer to replicate
 
 - **Arch Linux** (or derivative using `pacman`), installed and up to date
 - Active internet connection
-- `git` installed
-- **`paru` or `yay` already installed** — the installer requires one of them and does not install AUR helpers automatically
+- `git` installed *(an AUR helper like `paru` or `yay` is detected automatically; if neither is found, the installer can install `paru-bin` or `yay-bin` for you)*
 
 ## Usage
 
 ```bash
-git clone git@github.com:guicoelhodev/hyprland-setup-arch.git
+git clone https://github.com/guicoelhodev/hyprland-setup-arch.git
 cd hyprland-setup-arch
 ./install.sh
 ```
 
 `install.sh` follows a linear **2-phase, 5-step** flow — all questions are asked upfront with a single confirmation before anything runs:
 
-1. **Prerequisites & AUR Helper:** choose between `paru` and `yay` and verify it is installed (aborts otherwise).
-2. **Interactive Configuration:** answer all choices at once (GPU, keyboard layout, `syswidget.py`, Waybar `mpris`/Spotifast, `btop`/`fastfetch`, Zsh + Oh My Posh, Display Manager), review the summary, and confirm once.
+1. **Prerequisites & AUR Helper:** automatically detects `paru` or `yay` (asks which one if both are installed). If neither is installed, offers to install `paru-bin` or `yay-bin` so you can continue.
+2. **Interactive Configuration:** answer all choices at once (GPU, keyboard layout, `syswidget.py`, Waybar `mpris` config for Spotifast, `btop`/`fastfetch`, Zsh + Oh My Posh, Display Manager), review the summary, and confirm once.
+   - *Spotifast note:* the installer only keeps or removes the Waybar `mpris` config — install `spotifast` / `spotifast-bin` separately if you want it.
 3. **Installing Packages:** authenticates `sudo` once and installs all selected official and AUR packages in batch (`--noconfirm`).
 4. **Deploying Dotfiles:** creates `~/wallpapers`, copies bundled wallpapers, and **copies** `configs/` into `$HOME` with **automatic backups** (`*.bak.<timestamp>`) of existing files. Customizations are applied only to the copies in `$HOME`.
 5. **Services & Summary:** enables `NetworkManager`, `bluetooth`, and the selected Display Manager, then prints a summary.

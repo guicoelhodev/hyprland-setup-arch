@@ -58,16 +58,12 @@ aur_pkgs=()
 mapfile -t base_aur_pkgs < <(read_packages_file "$REPO_DIR/packages/aur.txt")
 aur_pkgs+=("${base_aur_pkgs[@]}")
 
-if [[ "$INSTALL_SPOTIFAST" == "true" ]]; then
-    aur_pkgs+=("spotifast")
-fi
-
 if [[ "$INSTALL_SHELL_ZSH" == "true" ]]; then
     aur_pkgs+=("oh-my-posh-bin")
 fi
 
 ui_info "Installing ${#pacman_pkgs[@]} official packages via pacman (--noconfirm)..."
-sudo pacman -S --needed --noconfirm "${pacman_pkgs[@]}"
+sudo pacman -Syu --needed --noconfirm "${pacman_pkgs[@]}"
 ui_ok "Official packages installed."
 
 ui_info "Installing ${#aur_pkgs[@]} AUR packages via ${AUR_HELPER} (--noconfirm): ${aur_pkgs[*]}"

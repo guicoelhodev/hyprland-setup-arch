@@ -40,24 +40,23 @@ else
 fi
 export INSTALL_SYSWIDGET
 
-# 4. Waybar mpris module / Spotifast
+# 4. Waybar mpris module / Spotifast (config only — package is installed separately)
 printf "\n%s%sAbout Spotifast and the Waybar mpris module:%s\n" "$CYAN" "$BOLD" "$RESET"
 printf "  • %sSpotifast%s (https://spotifast.rocks) is a native, lightweight Spotify client\n" "$BOLD" "$RESET"
 printf "    available on the AUR — it uses far less memory than the official Electron app.\n"
 printf "  • The %smpris%s module on Waybar adds a Spotify icon to the top bar with:\n" "$BOLD" "$RESET"
 printf "    - Tooltip showing the current track and artist\n"
 printf "    - Left click: opens a GTK4 popover (album art, playback controls & volume)\n"
-printf "    - Middle click: play/pause | Right click: next track | Scroll: volume\n\n"
+printf "    - Middle click: play/pause | Right click: next track | Scroll: volume\n"
+printf "  • Note: this installer only keeps or removes the Waybar config — it does %snot%s install\n" "$BOLD" "$RESET"
+printf "    Spotifast itself (you can install it separately via '%s -S spotifast-bin' or 'spotifast').\n\n" "$AUR_HELPER"
 
-INSTALL_MPRIS="false"
-INSTALL_SPOTIFAST="false"
-if ui_confirm "Keep the mpris module (Spotifast) on Waybar?" "Y"; then
+if ui_confirm "Keep the mpris module (Spotifast config) on Waybar?" "Y"; then
     INSTALL_MPRIS="true"
-    if ui_confirm "Install the 'spotifast' package via ${AUR_HELPER}?" "Y"; then
-        INSTALL_SPOTIFAST="true"
-    fi
+else
+    INSTALL_MPRIS="false"
 fi
-export INSTALL_MPRIS INSTALL_SPOTIFAST
+export INSTALL_MPRIS
 
 # 5. Terminal utilities (btop + fastfetch)
 printf "\n"
@@ -102,7 +101,6 @@ printf "  • GPU:               %s\n" "$GPU_CHOICE"
 printf "  • Keyboard layout:   %s\n" "$KB_LAYOUT"
 printf "  • syswidget.py:      %s\n" "$INSTALL_SYSWIDGET"
 printf "  • Waybar mpris:      %s\n" "$INSTALL_MPRIS"
-printf "  • Install Spotifast: %s\n" "$INSTALL_SPOTIFAST"
 printf "  • Terminal extras:   %s (btop, fastfetch)\n" "$INSTALL_TERM_EXTRAS"
 printf "  • Zsh + Oh My Posh:  %s\n" "$INSTALL_SHELL_ZSH"
 printf "  • Display Manager:   %s\n\n" "$DM_CHOICE"
