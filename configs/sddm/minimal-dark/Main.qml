@@ -21,11 +21,13 @@ Rectangle {
     property string errorText: ""
 
     function attemptLogin() {
-        var user = userField.text.trim()
+        var user = (userBox.currentText && userBox.currentText.length > 0)
+            ? userBox.currentText
+            : ((userModel && userModel.lastUser) ? userModel.lastUser : "")
         var pass = passField.text
         if (user.length === 0) {
-            errorText = "Enter username"
-            userField.forceActiveFocus()
+            errorText = "Select a user"
+            userBox.forceActiveFocus()
             return
         }
         errorText = ""
@@ -97,41 +99,94 @@ Rectangle {
             font.pixelSize: 14
         }
 
-        // Username input
-        Rectangle {
+        // User profile selector (pre-selected like GDM)
+        ComboBox {
+            id: userBox
             Layout.fillWidth: true
             height: 44
-            color: root.bgColor
-            border.width: 1
-            border.color: userField.activeFocus ? root.accentColor : root.borderColor
-            radius: 0
+            model: userModel
+            textRole: "name"
+            currentIndex: (userModel && userModel.lastIndex >= 0 && userModel.lastIndex < userModel.count) ? userModel.lastIndex : 0
+            KeyNavigation.tab: passField
+            KeyNavigation.down: passField
 
-            TextInput {
-                id: userField
-                anchors.fill: parent
-                anchors.leftMargin: 14
-                anchors.rightMargin: 14
-                verticalAlignment: TextInput.AlignVCenter
-                color: root.fgColor
-                selectionColor: root.accentColor
-                selectedTextColor: root.bgColor
-                font.family: root.fontName
-                font.pixelSize: 13
-                text: (userModel && userModel.lastUser) ? userModel.lastUser : ""
-                clip: true
-                KeyNavigation.tab: passField
-                KeyNavigation.down: passField
-                onAccepted: passField.forceActiveFocus()
-
+            contentItem: RowLayout {
+                spacing: 10
                 Text {
-                    anchors.fill: parent
-                    verticalAlignment: Text.AlignVCenter
-                    text: "username"
-                    color: root.mutedColor
+                    text: "󰀄"
+                    color: root.accentColor
+                    font.family: root.fontName
+                    font.pixelSize: 15
+                    Layout.leftMargin: 12
+                }
+                Text {
+                    text: userBox.displayText
+                    color: root.fgColor
                     font.family: root.fontName
                     font.pixelSize: 13
-                    font.italic: true
-                    visible: userField.text.length === 0
+                    verticalAlignment: Text.AlignVCenter
+                    elide: Text.ElideRight
+                    Layout.fillWidth: true
+                    Layout.rightMargin: 28
+                }
+            }
+
+            indicator: Text {
+                anchors.right: parent.right
+                anchors.rightMargin: 12
+                anchors.verticalCenter: parent.verticalCenter
+                text: "▾"
+                color: root.accentColor
+                font.family: root.fontName
+                font.pixelSize: 12
+                visible: userModel && userModel.count > 1
+            }
+
+            background: Rectangle {
+                color: root.bgColor
+                border.width: 1
+                border.color: userBox.activeFocus || userBox.hovered || userBox.pressed ? root.accentColor : root.borderColor
+                radius: 0
+            }
+
+            delegate: ItemDelegate {
+                width: userBox.width
+                height: 40
+                highlighted: userBox.highlightedIndex === index
+
+                contentItem: Text {
+                    text: model.name
+                    color: highlighted ? root.bgColor : root.fgColor
+                    font.family: root.fontName
+                    font.pixelSize: 13
+                    verticalAlignment: Text.AlignVCenter
+                    leftPadding: 12
+                    elide: Text.ElideRight
+                }
+
+                background: Rectangle {
+                    color: highlighted ? root.accentColor : root.bgColor
+                }
+            }
+
+            popup: Popup {
+                y: userBox.height + 2
+                width: userBox.width
+                implicitHeight: Math.min(contentItem.implicitHeight, 200)
+                padding: 1
+
+                contentItem: ListView {
+                    clip: true
+                    implicitHeight: contentHeight
+                    model: userBox.popup.visible ? userBox.delegateModel : null
+                    currentIndex: userBox.highlightedIndex
+                }
+
+                background: Rectangle {
+                    color: root.bgColor
+                    border.width: 1
+                    border.color: root.accentColor
+                    radius: 0
                 }
             }
         }
@@ -160,7 +215,7 @@ Rectangle {
                 font.pixelSize: 13
                 clip: true
                 KeyNavigation.tab: loginBtn
-                KeyNavigation.up: userField
+                KeyNavigation.up: userBox
                 onAccepted: root.attemptLogin()
 
                 Text {
@@ -386,10 +441,6 @@ Rectangle {
     }
 
     Component.onCompleted: {
-        if (userField.text.length > 0) {
-            passField.forceActiveFocus()
-        } else {
-            userField.forceActiveFocus()
-        }
+        passField.forceActiveFocus()
     }
 }
