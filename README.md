@@ -17,7 +17,7 @@ Centralizar e automatizar todo o processo de setup do Hyprland após uma instala
 ## Estrutura planejada
 
 ```text
-hyprland_setup_arch/
+hyprland-setup-arch/
 ├── configs/        # Arquivos de configuração (dotfiles)
 ├── scripts/        # Scripts .sh de instalação e configuração
 ├── docs/           # Guias detalhados, atalhos e referências
@@ -35,8 +35,8 @@ hyprland_setup_arch/
 As instruções de execução dos scripts e instalação manual serão documentadas aqui assim que os primeiros módulos forem adicionados.
 
 ```bash
-git clone git@github.com:guicoelhodev/hyprland_setup_arch.git
-cd hyprland_setup_arch
+git clone git@github.com:guicoelhodev/hyprland-setup-arch.git
+cd hyprland-setup-arch
 ```
 
 ## Roadmap
