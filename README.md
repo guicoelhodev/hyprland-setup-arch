@@ -11,9 +11,9 @@ A minimalist, flat, zero-gap **Hyprland** desktop for **Arch Linux** — with a 
 
 <br />
 
-<a href=".github/demo.mp4"><img src="assets/desktop-preview.png" alt="Hyprland Desktop Preview" width="900" /></a>
+<a href=".github/demo.mp4"><img src=".github/demo.webp" alt="Hyprland Quickshell Desktop Demo" width="900" /></a>
 
-<p><strong><a href=".github/demo.mp4">▶ Watch the 45s Desktop Demo (16:9)</a></strong> — hover popovers on the top bar, floating <code>SysWidget</code>, <code>AppLauncher</code>, and <code>Super + W</code> Wallpaper Picker.</p>
+<p><strong><a href=".github/demo.mp4">▶ Open full HD MP4 (1280×720, 30 fps)</a></strong> — hover popovers on the top bar, floating <code>SysWidget</code>, <code>AppLauncher</code>, and <code>Super + W</code> Wallpaper Picker.</p>
 
 </div>
 
@@ -120,8 +120,9 @@ The Wallpaper Picker is built directly into Quickshell and syncs both your deskt
 ```text
 hyprland-setup-arch/
 ├── install.sh                  # Pure-Bash linear orchestrator
-├── assets/
-│   └── desktop-preview.png     # Real 16:9 VM screenshot shown in this README
+├── .github/
+│   ├── demo.webp               # Animated 16:9 demo shown in this README
+│   └── demo.mp4                # Full 720p30 H.264 desktop demo
 ├── configs/
 │   ├── .config/
 │   │   ├── btop/
