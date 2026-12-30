@@ -19,12 +19,12 @@ A minimalist, flat, zero-gap **Hyprland** desktop for **Arch Linux** — with a 
 
 ## Highlights
 
-- **Minimal & snappy:** zero-gap tiling, no blur/shadow bloat, native `hyprland.lua` configuration — no third-party desktop frameworks.
+- **Minimal & low RAM:** zero-gap tiling, no blur/shadow bloat, native `hyprland.lua` configuration, and a single unified **Quickshell** (QtQuick) process powering the bar, launcher, notifications, popovers, and desktop widget.
 - **Linear, stress-free installer:** answer every question once, review a clear summary, confirm a single time, and let it install unattended with `sudo` keep-alive and `--noconfirm`.
 - **Automatic AUR helper handling:** detects `paru` or `yay` automatically; if neither is installed, it offers to install `paru-bin` or `yay-bin` for you.
 - **Safe on existing setups:** every existing folder in `~/.config` is backed up as `*.bak.<timestamp>` before copying, and you can choose to leave your current login manager untouched.
 - **AMD & NVIDIA ready:** picks the right userspace drivers and toggles NVIDIA environment variables in `hyprland.lua` automatically.
-- **Custom GTK4 widgets:** sleek Tokyo Night desktop system monitor (`syswidget.py`), calendar popover, Spotifast media popover, and a **searchable keybindings cheatsheet** right from the dot (`●`) next to the Waybar clock.
+- **Unified Quickshell UI:** sleek Tokyo Night top bar, hover/click popovers (calendar, Wi-Fi, Bluetooth, Spotifast MPRIS, notifications, power menu), desktop system monitor (`SysWidget`), app launcher, clipboard history, wallpaper picker, and a **searchable keybindings cheatsheet** right from the dot (`●`) next to the clock.
 - **Optional custom login screen:** includes a matching Qt6 dark **SDDM** theme (`Lady.png` + `#0d0f12`/`#a6e3ff`) and an ultra-light **`greetd + tuigreet`** TUI option.
 
 ---
@@ -48,13 +48,11 @@ cd hyprland-setup-arch
 | Category | Tool / Config | Purpose |
 | :--- | :--- | :--- |
 | **Compositor** | `hyprland` (`hyprland.lua`) | Native Lua config, flat zero-gap layout, Vim-style bindings |
-| **Bar & Popovers** | `waybar` + GTK4 scripts | Workspaces, clock calendar, audio, Wi-Fi menu, battery, power menu & keybindings cheatsheet (`●`) |
-| **Launcher & Menus** | `rofi` | App launcher (`Super + D`), clipboard history, Wi-Fi, wallpaper & power menus |
-| **Notifications** | `swaync` + `libnotify` | Minimal dark notification center |
+| **Desktop Shell** | `quickshell` (QtQuick) | Unified single-process top bar, launcher (`Super + D`), notifications, clipboard history, wallpaper picker, Wi-Fi/Bluetooth/calendar/Spotifast popovers, power menu & keybindings cheatsheet (`●`) |
 | **Terminal & Files** | `kitty` + `yazi` | Fast GPU terminal & keyboard-driven file manager |
 | **Session & Idle** | `hyprlock`, `hypridle`, `hyprpaper`, `hyprsunset`, `hyprshutdown` | Lock screen, power management, wallpaper daemon, night light & clean shutdown |
 | **Login Manager** *(optional)* | `sddm` (custom theme) / `greetd + tuigreet` / keep current | Choose a matching graphical screen, ultra-light TUI, or leave yours untouched |
-| **Desktop Widget** *(optional)* | `syswidget.py` | Compact bottom-right CPU / RAM / temp monitor (expands on hover) |
+| **Desktop Widget** *(optional)* | `SysWidget.qml` (Quickshell) | Compact bottom-right CPU / RAM / temp monitor (expands on hover) |
 | **Terminal Extras** *(optional)* | `btop` + `fastfetch` | Pre-configured system monitor & fetch info |
 | **Shell** *(optional)* | `zsh` + Oh My Posh (`zen.toml`) | Clean modular Zsh config with `fzf`, `eza` & `neovim` |
 | **Appearance** | `Bibata-Modern-Ice` (`bibata-cursor-theme-bin`) + `JetBrainsMono Nerd Font` | Sharp dark GTK3/GTK4 styling & crisp icons |
@@ -69,8 +67,8 @@ cd hyprland-setup-arch
 2. **Interactive Configuration** — asks everything upfront:
    - GPU (`AMD`, `NVIDIA`, `Hybrid`, or `Intel / Skip`)
    - Keyboard layout (`us-intl` or `br-abnt2`)
-   - Desktop system monitor widget (`syswidget.py`)
-   - Waybar `mpris` config for **Spotifast** *(config only — install Spotifast separately if desired)*
+   - Desktop system monitor widget (`SysWidget`)
+   - Quickshell top bar MPRIS module for **Spotifast** *(config only — install Spotifast separately if desired)*
    - Terminal utilities (`btop` & `fastfetch`)
    - **Zsh + Oh My Posh**
    - Display Manager (`Keep current / TTY`, custom dark `SDDM`, or `greetd + tuigreet`)
@@ -83,12 +81,12 @@ cd hyprland-setup-arch
 
 ## Essential Shortcuts
 
-Click the **dot (`●`)** next to the clock on Waybar anytime to open the searchable floating cheatsheet, or browse the full table in [docs/keybindings.md](docs/keybindings.md).
+Click the **dot (`●`)** next to the clock on the top bar anytime to open the searchable floating cheatsheet, or browse the full table in [docs/keybindings.md](docs/keybindings.md).
 
 | Shortcut | Action |
 | :--- | :--- |
 | `Super + Enter` | Open terminal (`kitty`) |
-| `Super + D` | Application launcher (`rofi`) |
+| `Super + D` | Application launcher (`quickshell`) |
 | `Super + E` | File manager (`yazi`) |
 | `Super + W` | Wallpaper picker |
 | `Super + V` | Clipboard history |
@@ -117,12 +115,10 @@ hyprland-setup-arch/
 │   │   ├── fastfetch/
 │   │   ├── gtk-3.0/
 │   │   ├── gtk-4.0/
-│   │   ├── hypr/               # hyprland.lua, hypridle, hyprlock, hyprpaper, hyprsunset & scripts/
+│   │   ├── hypr/               # hyprland.lua, hypridle, hyprlock, hyprpaper & hyprsunset
 │   │   ├── kitty/
 │   │   ├── ohmyposh/
-│   │   ├── rofi/
-│   │   ├── swaync/
-│   │   ├── waybar/
+│   │   ├── quickshell/         # Unified QtQuick shell (bar, launcher, notifications, popovers, SysWidget)
 │   │   └── zshrc/
 │   ├── .zshrc                  # Sanitized modular Zsh loader
 │   ├── greetd/                 # greetd + tuigreet config
@@ -149,6 +145,6 @@ hyprland-setup-arch/
 
 - **Wallpapers:** `Lady.png` (default) and `Anime-Purple-Eyes.png` are copied to `~/wallpapers/`. Press **`Super + W`** to switch between them — both desktop and lock screen update together.
 - **NVIDIA users:** make sure the matching kernel driver (`nvidia-open` or `nvidia-dkms`) is installed for your kernel.
-- **Spotifast (optional):** if you kept the Waybar `mpris` module, install [Spotifast](https://spotifast.rocks) separately via your AUR helper (e.g. `paru -S spotifast-bin`).
+- **Spotifast (optional):** if you kept the top bar MPRIS module, install [Spotifast](https://spotifast.rocks) separately via your AUR helper (e.g. `paru -S spotifast-bin`).
 - **Oh My Zsh (optional):** if you enabled the Zsh config, install Oh My Zsh and its plugins (`zsh-autosuggestions`, `zsh-syntax-highlighting`, `fast-syntax-highlighting`) for the full experience.
 - **Reboot or log out** and pick **Hyprland** (or run `Hyprland` from TTY).

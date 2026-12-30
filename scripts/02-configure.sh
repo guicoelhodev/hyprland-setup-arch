@@ -31,27 +31,26 @@ else
 fi
 export KB_LAYOUT
 
-# 3. System monitor widget (syswidget.py)
+# 3. System monitor widget (Quickshell SysWidget)
 printf "\n"
-if ui_confirm "Enable the desktop system monitor widget (syswidget.py)?" "Y"; then
+if ui_confirm "Enable the desktop system monitor widget (SysWidget)?" "Y"; then
     INSTALL_SYSWIDGET="true"
 else
     INSTALL_SYSWIDGET="false"
 fi
 export INSTALL_SYSWIDGET
 
-# 4. Waybar mpris module / Spotifast (config only — package is installed separately)
-printf "\n%s%sAbout Spotifast and the Waybar mpris module:%s\n" "$CYAN" "$BOLD" "$RESET"
+# 4. Quickshell top bar MPRIS module / Spotifast (config only — package is installed separately)
+printf "\n%s%sAbout Spotifast and the top bar MPRIS module:%s\n" "$CYAN" "$BOLD" "$RESET"
 printf "  • %sSpotifast%s (https://spotifast.rocks) is a native, lightweight Spotify client\n" "$BOLD" "$RESET"
 printf "    available on the AUR — it uses far less memory than the official Electron app.\n"
-printf "  • The %smpris%s module on Waybar adds a Spotify icon to the top bar with:\n" "$BOLD" "$RESET"
-printf "    - Tooltip showing the current track and artist\n"
-printf "    - Left click: opens a GTK4 popover (album art, playback controls & volume)\n"
+printf "  • The %sMPRIS%s module on the Quickshell top bar adds a Spotify icon with:\n" "$BOLD" "$RESET"
+printf "    - Hover / left click: opens a native QtQuick popover (album art, playback controls & volume)\n"
 printf "    - Middle click: play/pause | Right click: next track | Scroll: volume\n"
-printf "  • Note: this installer only keeps or removes the Waybar config — it does %snot%s install\n" "$BOLD" "$RESET"
+printf "  • Note: this installer only keeps or disables the Quickshell module — it does %snot%s install\n" "$BOLD" "$RESET"
 printf "    Spotifast itself (you can install it separately via '%s -S spotifast-bin' or 'spotifast').\n\n" "$AUR_HELPER"
 
-if ui_confirm "Keep the mpris module (Spotifast config) on Waybar?" "Y"; then
+if ui_confirm "Keep the MPRIS module (Spotifast config) in Quickshell?" "Y"; then
     INSTALL_MPRIS="true"
 else
     INSTALL_MPRIS="false"
@@ -99,8 +98,8 @@ printf "%s%s==================================================%s\n\n" "$CYAN" "$
 printf "  • AUR Helper:        %s\n" "$AUR_HELPER"
 printf "  • GPU:               %s\n" "$GPU_CHOICE"
 printf "  • Keyboard layout:   %s\n" "$KB_LAYOUT"
-printf "  • syswidget.py:      %s\n" "$INSTALL_SYSWIDGET"
-printf "  • Waybar mpris:      %s\n" "$INSTALL_MPRIS"
+printf "  • SysWidget:         %s\n" "$INSTALL_SYSWIDGET"
+printf "  • Top bar MPRIS:     %s\n" "$INSTALL_MPRIS"
 printf "  • Terminal extras:   %s (btop, fastfetch)\n" "$INSTALL_TERM_EXTRAS"
 printf "  • Zsh + Oh My Posh:  %s\n" "$INSTALL_SHELL_ZSH"
 printf "  • Display Manager:   %s\n\n" "$DM_CHOICE"

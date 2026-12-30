@@ -8,10 +8,8 @@ hyprshutdown
 xdg-desktop-portal-hyprland
 xdg-desktop-portal-gtk
 
-# UI, bar, launcher, notifications & terminal
-waybar
-rofi
-swaync
+# Shell (bar, launcher, notifications, popovers) & terminal
+quickshell
 libnotify
 kitty
 yazi
@@ -27,6 +25,7 @@ bluez
 bluez-utils
 brightnessctl
 playerctl
+upower
 
 # Audio & network
 pipewire
@@ -35,12 +34,6 @@ wireplumber
 pavucontrol
 networkmanager
 nm-connection-editor
-
-# GTK4 widgets (Waybar popovers & syswidget)
-python
-python-gobject
-gtk4
-gtk4-layer-shell
 
 # Fonts
 ttf-jetbrains-mono-nerd

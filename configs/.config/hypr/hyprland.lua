@@ -125,11 +125,8 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("hyprpaper")
     hl.exec_cmd("hypridle")
     hl.exec_cmd("hyprsunset")
-    hl.exec_cmd("waybar")
-    hl.exec_cmd("~/.config/hypr/scripts/syswidget.py")
-    hl.exec_cmd("swaync")
+    hl.exec_cmd("quickshell")
     hl.exec_cmd("/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1")
-    hl.exec_cmd("blueman-applet")
     hl.exec_cmd("wl-paste --watch cliphist store")
 end)
 
@@ -199,11 +196,11 @@ hl.window_rule({
 -- -----------------------------------------------------
 -- Core apps & bar
 hl.bind(mainMod .. " + RETURN", hl.dsp.exec_cmd("kitty"), { description = "Open terminal" })
-hl.bind(mainMod .. " + D", hl.dsp.exec_cmd("rofi -show drun"), { description = "Open application launcher" })
-hl.bind(mainMod .. " + B", hl.dsp.exec_cmd("pkill -SIGUSR1 waybar || waybar &"), { description = "Toggle waybar" })
+hl.bind(mainMod .. " + D", hl.dsp.exec_cmd("qs ipc call shell toggleLauncher"), { description = "Open application launcher" })
+hl.bind(mainMod .. " + B", hl.dsp.exec_cmd("qs ipc call shell toggleBar"), { description = "Toggle top bar" })
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd("kitty -e yazi"), { description = "Open file manager" })
-hl.bind(mainMod .. " + V", hl.dsp.exec_cmd("cliphist list | rofi -dmenu -p clipboard | cliphist decode | wl-copy"), { description = "Clipboard history" })
-hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("~/.config/hypr/scripts/wallpaper.sh"), { description = "Wallpaper picker" })
+hl.bind(mainMod .. " + V", hl.dsp.exec_cmd("qs ipc call shell toggleClipboard"), { description = "Clipboard history" })
+hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("qs ipc call shell toggleWallpaper"), { description = "Wallpaper picker" })
 
 -- Screenshot & night light
 hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd("grimblast --notify copy area"), { description = "Capture selection" })
@@ -211,7 +208,7 @@ hl.bind(mainMod .. " + N", hl.dsp.exec_cmd("pgrep -x hyprsunset >/dev/null && pk
 
 -- Session
 hl.bind(mainMod .. " + SHIFT + ESCAPE", hl.dsp.exec_cmd("hyprlock --immediate-render --no-fade-in"), { description = "Lock screen" })
-hl.bind(mainMod .. " + SHIFT + E", hl.dsp.exec_cmd("~/.config/hypr/scripts/powermenu.sh"), { description = "Power menu" })
+hl.bind(mainMod .. " + SHIFT + E", hl.dsp.exec_cmd("qs ipc call shell togglePower"), { description = "Power menu" })
 
 -- Window management
 hl.bind(mainMod .. " + Q", hl.dsp.window.close(), { description = "Close active window" })

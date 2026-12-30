@@ -56,8 +56,8 @@ ui_info "Summary:"
 printf "  • AUR Helper: %s\n" "${AUR_HELPER:-N/A}"
 printf "  • GPU:        %s\n" "${GPU_CHOICE:-N/A}"
 printf "  • Keyboard:   %s\n" "${KB_LAYOUT:-us-intl}"
-printf "  • syswidget:  %s\n" "${INSTALL_SYSWIDGET:-true}"
-printf "  • mpris:      %s\n" "${INSTALL_MPRIS:-true}"
+printf "  • SysWidget:  %s\n" "${INSTALL_SYSWIDGET:-true}"
+printf "  • MPRIS:      %s\n" "${INSTALL_MPRIS:-true}"
 printf "  • DM:         %s\n" "${DM_CHOICE:-none}"
 
 if (( BACKUPS_CREATED > 0 )); then
@@ -68,4 +68,4 @@ fi
 printf "\n%sNext steps:%s\n" "$BOLD" "$RESET"
 printf "  1. Default wallpapers (%sLady.png%s and %sAnime-Purple-Eyes.png%s) were copied to %s~/wallpapers/%s — press %sSuper + W%s to switch.\n" "$CYAN" "$RESET" "$CYAN" "$RESET" "$CYAN" "$RESET" "$CYAN" "$RESET"
 printf "  2. Log out (or reboot) and select %sHyprland%s.\n" "$CYAN" "$RESET"
-printf "  3. See %sdocs/keybindings.md%s (or click the dot next to the clock) for shortcuts.\n\n" "$CYAN" "$RESET"
+printf "  3. See %sdocs/keybindings.md%s (or click the dot next to the clock on the top bar) for shortcuts.\n\n" "$CYAN" "$RESET"

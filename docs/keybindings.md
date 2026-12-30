@@ -7,11 +7,11 @@ Reference for the keybindings configured in `configs/.config/hypr/hyprland.lua` 
 | Shortcut | Action | Dependency / Script |
 | :--- | :--- | :--- |
 | `Super + Enter` | Open terminal | `kitty` |
-| `Super + D` | Application launcher | `rofi -show drun` |
-| `Super + B` | Toggle bar | `waybar` |
+| `Super + D` | Application launcher | `qs ipc call shell toggleLauncher` (`quickshell`) |
+| `Super + B` | Toggle top bar | `qs ipc call shell toggleBar` (`quickshell`) |
 | `Super + E` | File manager | `kitty -e yazi` |
-| `Super + V` | Clipboard history | `cliphist`, `rofi`, `wl-clipboard` |
-| `Super + W` | Wallpaper picker | `~/.config/hypr/scripts/wallpaper.sh` |
+| `Super + V` | Clipboard history | `cliphist`, `wl-clipboard`, `qs ipc call shell toggleClipboard` (`quickshell`) |
+| `Super + W` | Wallpaper picker | `qs ipc call shell toggleWallpaper` (`quickshell`) |
 | `Super + Shift + S` | Screenshot area (clipboard) | `grimblast` |
 | `Super + N` | Toggle night light | `hyprsunset` |
 
@@ -20,7 +20,7 @@ Reference for the keybindings configured in `configs/.config/hypr/hyprland.lua` 
 | Shortcut | Action | Dependency / Script |
 | :--- | :--- | :--- |
 | `Super + Shift + Esc` | Lock screen | `hyprlock` |
-| `Super + Shift + E` | Power menu | `~/.config/hypr/scripts/powermenu.sh` |
+| `Super + Shift + E` | Power menu | `qs ipc call shell togglePower` (`quickshell`) |
 
 ## Windows & Mouse
 
