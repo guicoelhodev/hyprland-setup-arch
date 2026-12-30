@@ -33,10 +33,18 @@ HoverPopover {
         ])
     }
 
+    readonly property bool isSpotifyPlayer: {
+        if (!player) return false
+        const key = ((player.identity || "") + " " + (player.dbusName || "") + " " + (player.desktopEntry || "")).toLowerCase()
+        return key.indexOf("spotifast") !== -1 || key.indexOf("spotify") !== -1
+    }
+
     readonly property bool isPlaying: player ? player.isPlaying : false
     readonly property int volPct: player && player.volumeSupported ? Math.round(player.volume * 100) : 0
     readonly property color spotifyGreen: "#1db954"
     readonly property color spotifyGreenHover: "#1ed760"
+    readonly property color playAccent: isSpotifyPlayer ? spotifyGreen : Theme.accent
+    readonly property color playAccentHover: isSpotifyPlayer ? spotifyGreenHover : "#bcebff"
 
     Item {
         width: 284
@@ -76,8 +84,8 @@ HoverPopover {
 
                         Text {
                             anchors.centerIn: parent
-                            text: "󰓇"
-                            color: root.spotifyGreen
+                            text: root.isSpotifyPlayer ? "󰓇" : "󰎈"
+                            color: root.isSpotifyPlayer ? root.spotifyGreen : Theme.accent
                             font.family: Theme.fontFamily
                             font.pixelSize: 22
                             visible: artImg.status !== Image.Ready
@@ -177,7 +185,7 @@ HoverPopover {
                         height: 30
                         radius: 15
                         anchors.verticalCenter: parent.verticalCenter
-                        color: playM.containsMouse ? root.spotifyGreenHover : root.spotifyGreen
+                        color: playM.containsMouse ? root.playAccentHover : root.playAccent
                         Behavior on color { ColorAnimation { duration: Theme.animFast } }
 
                         Text {

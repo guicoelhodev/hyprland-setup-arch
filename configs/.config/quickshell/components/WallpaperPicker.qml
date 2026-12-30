@@ -81,7 +81,7 @@ PopoverBackdrop {
     }
 
     Rectangle {
-        width: 1180
+        width: 1176
         height: 644
         radius: Theme.cardRadius
         color: Theme.cardBg
@@ -140,75 +140,85 @@ PopoverBackdrop {
                 }
             }
 
-            GridView {
-                id: gridView
-                readonly property int cols: 5
-                readonly property int gap: 12
+            Item {
                 width: parent.width
                 height: parent.height - 48
-                cellWidth: Math.floor((width + gap) / cols)
-                cellHeight: 170 + gap
-                cacheBuffer: 360
                 clip: true
-                boundsBehavior: Flickable.StopAtBounds
-                model: root.walls
 
-                delegate: Item {
-                    required property var modelData
-                    width: gridView.cellWidth
-                    height: gridView.cellHeight
+                GridView {
+                    id: gridView
+                    readonly property int cols: 5
+                    readonly property int gap: 12
+                    anchors {
+                        top: parent.top
+                        bottom: parent.bottom
+                        left: parent.left
+                        right: parent.right
+                        rightMargin: -gap
+                    }
+                    cellWidth: Math.floor(width / cols)
+                    cellHeight: 170 + gap
+                    cacheBuffer: 360
+                    boundsBehavior: Flickable.StopAtBounds
+                    model: root.walls
 
-                    Rectangle {
-                        width: parent.width - gridView.gap
-                        height: 170
-                        radius: Theme.itemRadius
-                        color: wMouse.containsMouse ? Theme.accent : Theme.surface
-                        border.width: 1
-                        border.color: wMouse.containsMouse ? Theme.accent : Theme.border
-                        Behavior on color { ColorAnimation { duration: Theme.animFast } }
-                        Behavior on border.color { ColorAnimation { duration: Theme.animFast } }
+                    delegate: Item {
+                        required property var modelData
+                        width: gridView.cellWidth
+                        height: gridView.cellHeight
 
-                        Column {
-                            anchors { fill: parent; margins: 8 }
-                            spacing: 6
+                        Rectangle {
+                            width: parent.width - gridView.gap
+                            height: 170
+                            radius: Theme.itemRadius
+                            color: wMouse.containsMouse ? Theme.accent : Theme.surface
+                            border.width: 1
+                            border.color: wMouse.containsMouse ? Theme.accent : Theme.border
+                            Behavior on color { ColorAnimation { duration: Theme.animFast } }
+                            Behavior on border.color { ColorAnimation { duration: Theme.animFast } }
 
-                            Rectangle {
-                                width: parent.width
-                                height: parent.height - 24
-                                radius: 3
-                                color: Theme.bg
-                                clip: true
+                            Column {
+                                anchors { fill: parent; margins: 8 }
+                                spacing: 6
 
-                                Image {
-                                    id: thumb
-                                    anchors.fill: parent
-                                    fillMode: Image.PreserveAspectCrop
-                                    asynchronous: true
-                                    cache: true
-                                    sourceSize: Qt.size(280, 180)
-                                    source: root.fileUrl(modelData.path)
-                                    opacity: status === Image.Ready ? 1.0 : 0.0
-                                    Behavior on opacity { NumberAnimation { duration: Theme.animFast } }
+                                Rectangle {
+                                    width: parent.width
+                                    height: parent.height - 24
+                                    radius: 3
+                                    color: Theme.bg
+                                    clip: true
+
+                                    Image {
+                                        id: thumb
+                                        anchors.fill: parent
+                                        fillMode: Image.PreserveAspectCrop
+                                        asynchronous: true
+                                        cache: true
+                                        sourceSize: Qt.size(280, 180)
+                                        source: root.fileUrl(modelData.path)
+                                        opacity: status === Image.Ready ? 1.0 : 0.0
+                                        Behavior on opacity { NumberAnimation { duration: Theme.animFast } }
+                                    }
+                                }
+
+                                Text {
+                                    width: parent.width
+                                    horizontalAlignment: Text.AlignHCenter
+                                    text: modelData.rel
+                                    color: wMouse.containsMouse ? Theme.bg : Theme.text
+                                    font.family: Theme.fontFamily
+                                    font.pixelSize: 10
+                                    elide: Text.ElideMiddle
                                 }
                             }
 
-                            Text {
-                                width: parent.width
-                                horizontalAlignment: Text.AlignHCenter
-                                text: modelData.rel
-                                color: wMouse.containsMouse ? Theme.bg : Theme.text
-                                font.family: Theme.fontFamily
-                                font.pixelSize: 10
-                                elide: Text.ElideMiddle
+                            MouseArea {
+                                id: wMouse
+                                anchors.fill: parent
+                                hoverEnabled: true
+                                cursorShape: Qt.PointingHandCursor
+                                onClicked: root.applyWallpaper(modelData)
                             }
-                        }
-
-                        MouseArea {
-                            id: wMouse
-                            anchors.fill: parent
-                            hoverEnabled: true
-                            cursorShape: Qt.PointingHandCursor
-                            onClicked: root.applyWallpaper(modelData)
                         }
                     }
                 }

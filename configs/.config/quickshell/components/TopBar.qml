@@ -49,6 +49,12 @@ PanelWindow {
         return players.length > 0 ? players[0] : null
     }
 
+    readonly property bool isSpotifyPlayer: {
+        if (!spotifastPlayer) return false
+        const key = ((spotifastPlayer.identity || "") + " " + (spotifastPlayer.dbusName || "") + " " + (spotifastPlayer.desktopEntry || "")).toLowerCase()
+        return key.indexOf("spotifast") !== -1 || key.indexOf("spotify") !== -1
+    }
+
     property string clockText: ""
     readonly property var daysShort: ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"]
     readonly property var monthsShort: ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"]
@@ -445,16 +451,18 @@ PanelWindow {
             Rectangle {
                 anchors { left: parent.left; right: parent.right; bottom: parent.bottom; leftMargin: 5; rightMargin: 5 }
                 height: 2
-                color: Theme.green
+                color: bar.isSpotifyPlayer ? Theme.green : Theme.accent
                 opacity: ShellState.activePanel === "spotifast" ? 0.9 : 0.0
                 Behavior on opacity { NumberAnimation { duration: Theme.animFast } }
             }
 
             Text {
                 anchors.centerIn: parent
-                text: "󰓇"
+                text: bar.isSpotifyPlayer ? "󰓇" : "󰎈"
                 color: parent.hot ? Theme.blue
-                    : (bar.spotifastPlayer && bar.spotifastPlayer.isPlaying ? Theme.green : "#565f89")
+                    : (bar.spotifastPlayer && bar.spotifastPlayer.isPlaying
+                        ? (bar.isSpotifyPlayer ? Theme.green : Theme.accent)
+                        : "#565f89")
                 font.family: Theme.fontFamily
                 font.pixelSize: 14
                 Behavior on color { ColorAnimation { duration: Theme.animFast } }

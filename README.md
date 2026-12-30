@@ -11,7 +11,9 @@ A minimalist, flat, zero-gap **Hyprland** desktop for **Arch Linux** — with a 
 
 <br />
 
-<img src="assets/desktop-preview.png" alt="Hyprland Desktop Preview" width="900" />
+<a href=".github/demo.mp4"><img src="assets/desktop-preview.png" alt="Hyprland Desktop Preview" width="900" /></a>
+
+<p><strong><a href=".github/demo.mp4">▶ Watch the 45s Desktop Demo (16:9)</a></strong> — hover popovers on the top bar, floating <code>SysWidget</code>, <code>AppLauncher</code>, and <code>Super + W</code> Wallpaper Picker.</p>
 
 </div>
 
@@ -96,6 +98,17 @@ Click the **dot (`●`)** next to the clock on the top bar anytime to open the s
 | `Super + 1..9, 0` | Switch workspace `1..10` |
 | `Super + Shift + E` | Power menu |
 | `Super + Shift + Esc` | Lock screen (`hyprlock`) |
+
+---
+
+## Wallpapers
+
+The Wallpaper Picker is built directly into Quickshell and syncs both your desktop background (`hyprpaper`) and lock screen (`hyprlock`).
+
+- **Where to add photos:** place your images inside **`~/wallpapers/`** (created automatically by the installer with `Lady.png` and `Anime-Purple-Eyes.png`). `~/Wallpapers/` is also detected as a fallback if `~/wallpapers/` does not exist.
+- **Subfolders:** images organized in subfolders up to **2 levels deep** are discovered automatically.
+- **Supported formats:** `.jpg`, `.jpeg`, `.png`, `.webp`, `.bmp`.
+- **How to switch:** press **`Super + W`** to open the picker, type to filter by filename, and click a thumbnail (or press `Enter`) to apply it immediately — the selection persists across reboots.
 
 ---
 
