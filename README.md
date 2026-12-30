@@ -2,38 +2,34 @@
 
 # Hyprland Setup — Arch Linux
 
-A minimalist, flat, zero-gap **Hyprland** desktop for **Arch Linux** — with a clean **pure-Bash** installer that lets you choose everything upfront and runs hands-free from start to finish.
+Minimalist, zero-gap **Hyprland** desktop powered by a single-process **Quickshell** UI — installed hands-free in pure Bash.
 
-![Arch Linux](https://img.shields.io/badge/Arch_Linux-1793D1?style=for-the-badge&logo=arch-linux&logoColor=white)
-![Hyprland](https://img.shields.io/badge/Hyprland-58E1FF?style=for-the-badge&logo=wayland&logoColor=black)
-![Pure Bash](https://img.shields.io/badge/Installer-Pure_Bash-0d0f12?style=for-the-badge&logo=gnubash&logoColor=a6e3ff)
-![GPU Support](https://img.shields.io/badge/GPU-AMD_%7C_NVIDIA-2a2f3a?style=for-the-badge)
+<br />
+
+![Arch Linux](https://img.shields.io/badge/Arch_Linux-0d0f12?style=for-the-badge&logo=arch-linux&logoColor=a6e3ff)
+![Hyprland](https://img.shields.io/badge/Hyprland-0d0f12?style=for-the-badge&logo=wayland&logoColor=a6e3ff)
+![Quickshell](https://img.shields.io/badge/Quickshell-0d0f12?style=for-the-badge&logo=qt&logoColor=a6e3ff)
+![Pure Bash](https://img.shields.io/badge/Pure_Bash-0d0f12?style=for-the-badge&logo=gnubash&logoColor=a6e3ff)
+![GPU: AMD | NVIDIA](https://img.shields.io/badge/GPU-AMD_%7C_NVIDIA-0d0f12?style=for-the-badge&labelColor=0d0f12&color=1a2230&logoColor=a6e3ff)
+
+<p>
+  <a href="#-quick-start">Install</a> &nbsp;·&nbsp;
+  <a href="#%EF%B8%8F-shortcuts">Shortcuts</a> &nbsp;·&nbsp;
+  <a href="#-under-the-hood">Stack</a> &nbsp;·&nbsp;
+  <a href="#-under-the-hood">Details</a>
+</p>
 
 <br />
 
 <img src=".github/demo.webp" alt="Hyprland Quickshell Desktop Demo" width="100%" />
 
-<p><em>Hover popovers on the top bar, floating <code>SysWidget</code>, <code>AppLauncher</code>, and <code>Super + W</code> Wallpaper Picker.</em></p>
+<p><sub>Hover popovers · Floating <code>SysWidget</code> · Virtualized <code>AppLauncher</code> · Live <kbd>Super</kbd> + <kbd>W</kbd> wallpaper switcher</sub></p>
 
 </div>
 
 ---
 
-## Highlights
-
-- **Minimal & low RAM:** zero-gap tiling, no blur/shadow bloat, native `hyprland.lua` configuration, and a single unified **Quickshell** (QtQuick) process powering the bar, launcher, notifications, popovers, and desktop widget.
-- **Linear, stress-free installer:** answer every question once, review a clear summary, confirm a single time, and let it install unattended with `sudo` keep-alive and `--noconfirm`.
-- **Automatic AUR helper handling:** detects `paru` or `yay` automatically; if neither is installed, it offers to install `paru-bin` or `yay-bin` for you.
-- **Safe on existing setups:** every existing folder in `~/.config` is backed up as `*.bak.<timestamp>` before copying, and you can choose to leave your current login manager untouched.
-- **AMD & NVIDIA ready:** picks the right userspace drivers and toggles NVIDIA environment variables in `hyprland.lua` automatically.
-- **Unified Quickshell UI:** sleek Tokyo Night top bar, hover/click popovers (calendar, Wi-Fi, Bluetooth, Spotifast MPRIS, notifications, power menu), desktop system monitor (`SysWidget`), app launcher, clipboard history, wallpaper picker, and a **searchable keybindings cheatsheet** right from the dot (`●`) next to the clock.
-- **Optional custom login screen:** includes a matching Qt6 dark **SDDM** theme (`Lady.png` + `#0d0f12`/`#a6e3ff`) and an ultra-light **`greetd + tuigreet`** TUI option.
-
----
-
-## Quick Start
-
-On a fresh or existing **Arch Linux** install (with `git` and internet access):
+## ⚡ Quick Start
 
 ```bash
 git clone https://github.com/guicoelhodev/hyprland-setup-arch.git
@@ -41,87 +37,109 @@ cd hyprland-setup-arch
 ./install.sh
 ```
 
-> **Note:** Do not run `./install.sh` with `sudo`. It will ask for your password once during the package installation step.
+> [!IMPORTANT]
+> Run `./install.sh` as your **normal user** (not `sudo`). Every existing folder in `~/.config` is backed up as `*.bak.<timestamp>`, and you review a full summary before confirming once.
 
 ---
 
-## What's Included
+## ✨ Why This Setup
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>⚡ Single-Process Shell</strong><br />
+      One <strong>Quickshell</strong> (QtQuick) process replaces Waybar, Rofi, and SwayNC for a crisp, low-RAM (~200 MB PSS) desktop.
+    </td>
+    <td width="50%" valign="top">
+      <strong>🖱️ Hover-First UI</strong><br />
+      Smooth floating popovers for calendar, Wi-Fi, Bluetooth, media (Spotifast, Spotify &amp; any MPRIS player), notifications, power menu, and bottom-right <code>SysWidget</code>.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>🤖 Hands-Free Bash Installer</strong><br />
+      Answer once, review a summary, and let <code>install.sh</code> handle <code>paru</code>/<code>yay</code>, AMD/NVIDIA drivers, dotfiles, and optional SDDM / <code>greetd</code>.
+    </td>
+    <td width="50%" valign="top">
+      <strong>🧊 Zero-Bloat Hyprland</strong><br />
+      Native <code>hyprland.lua</code> config with zero gaps, no blur/shadow overhead, <code>kitty</code> + <code>yazi</code>, and built-in wallpaper switching (<code>hyprpaper</code> + <code>hyprlock</code>).
+    </td>
+  </tr>
+</table>
+
+---
+
+## ⌨️ Shortcuts
+
+Hover or click the **dot (`●`)** next to the clock anytime to open the searchable floating cheatsheet, or see the full list in [docs/keybindings.md](docs/keybindings.md).
+
+| Shortcut | Action | Shortcut | Action |
+| :--- | :--- | :--- | :--- |
+| <kbd>Super</kbd> + <kbd>Enter</kbd> | Terminal (`kitty`) | <kbd>Super</kbd> + <kbd>Q</kbd> | Close active window |
+| <kbd>Super</kbd> + <kbd>D</kbd> | App launcher | <kbd>Super</kbd> + <kbd>H</kbd>/<kbd>J</kbd>/<kbd>K</kbd>/<kbd>L</kbd> | Move focus (Vim style) |
+| <kbd>Super</kbd> + <kbd>E</kbd> | File manager (`yazi`) | <kbd>Super</kbd> + <kbd>1</kbd>–<kbd>9</kbd>, <kbd>0</kbd> | Switch workspace `1..10` |
+| <kbd>Super</kbd> + <kbd>W</kbd> | Wallpaper picker | <kbd>Super</kbd> + <kbd>Shift</kbd> + <kbd>E</kbd> | Power menu |
+| <kbd>Super</kbd> + <kbd>V</kbd> | Clipboard history | <kbd>Super</kbd> + <kbd>Shift</kbd> + <kbd>Esc</kbd> | Lock screen (`hyprlock`) |
+| <kbd>Super</kbd> + <kbd>Shift</kbd> + <kbd>S</kbd> | Area screenshot | | |
+
+---
+
+## 📦 Under the Hood
+
+<details>
+<summary><strong>What's Included (Full Stack)</strong></summary>
+
+<br />
 
 | Category | Tool / Config | Purpose |
 | :--- | :--- | :--- |
 | **Compositor** | `hyprland` (`hyprland.lua`) | Native Lua config, flat zero-gap layout, Vim-style bindings |
-| **Desktop Shell** | `quickshell` (QtQuick) | Unified single-process top bar, launcher (`Super + D`), notifications, clipboard history, wallpaper picker, Wi-Fi/Bluetooth/calendar/Spotifast popovers, power menu & keybindings cheatsheet (`●`) |
-| **Terminal & Files** | `kitty` + `yazi` | Fast GPU terminal & keyboard-driven file manager |
+| **Desktop Shell** | `quickshell` (QtQuick) | Unified bar, app launcher with usage history, notifications, clipboard history, wallpaper picker, hover popovers & `SysWidget` |
+| **Terminal & Files** | `kitty` + `yazi` | GPU-accelerated terminal & keyboard-driven file manager |
 | **Session & Idle** | `hyprlock`, `hypridle`, `hyprpaper`, `hyprsunset`, `hyprshutdown` | Lock screen, power management, wallpaper daemon, night light & clean shutdown |
-| **Login Manager** *(optional)* | `sddm` (custom theme) / `greetd + tuigreet` / keep current | Choose a matching graphical screen, ultra-light TUI, or leave yours untouched |
-| **Desktop Widget** *(optional)* | `SysWidget.qml` (Quickshell) | Compact bottom-right CPU / RAM / temp monitor (expands on hover) |
+| **Login Manager** *(optional)* | `sddm` (custom dark theme) / `greetd + tuigreet` / keep current | Matching graphical greeter, ultra-light TUI, or leave yours untouched |
 | **Terminal Extras** *(optional)* | `btop` + `fastfetch` | Pre-configured system monitor & fetch info |
-| **Shell** *(optional)* | `zsh` + Oh My Posh (`zen.toml`) | Clean modular Zsh config with `fzf`, `eza` & `neovim` |
-| **Appearance** | `Bibata-Modern-Ice` (`bibata-cursor-theme-bin`) + `JetBrainsMono Nerd Font` | Sharp dark GTK3/GTK4 styling & crisp icons |
+| **Shell** *(optional)* | `zsh` + Oh My Posh (`zen.toml`) | Modular Zsh setup with `fzf`, `eza` & `neovim` |
+| **Appearance** | `Bibata-Modern-Ice` + `JetBrainsMono Nerd Font` | Sharp dark GTK3/GTK4 styling & crisp icons |
 
----
-
-## How the Installer Works
-
-`install.sh` runs in **5 linear steps**:
-
-1. **Prerequisites & AUR Helper** — verifies non-root user and `pacman`, auto-detects `paru`/`yay` (or offers to install `paru-bin` / `yay-bin`).
-2. **Interactive Configuration** — asks everything upfront:
-   - GPU (`AMD`, `NVIDIA`, `Hybrid`, or `Intel / Skip`)
-   - Keyboard layout (`us-intl` or `br-abnt2`)
-   - Desktop system monitor widget (`SysWidget`)
-   - Quickshell top bar MPRIS module for **Spotifast** *(config only — install Spotifast separately if desired)*
-   - Terminal utilities (`btop` & `fastfetch`)
-   - **Zsh + Oh My Posh**
-   - Display Manager (`Keep current / TTY`, custom dark `SDDM`, or `greetd + tuigreet`)
-   - Shows a **Configuration Summary** and asks **one confirmation** before making any changes.
-3. **Installing Packages** — runs a single `pacman -Syu --needed --noconfirm` batch and a single AUR batch.
-4. **Deploying Dotfiles** — creates `~/wallpapers`, copies bundled wallpapers (`Lady.png`, `Anime-Purple-Eyes.png`), backs up existing configs, copies `configs/` to `$HOME`, and applies your choices only to the copies in `$HOME`.
-5. **Services & Summary** — enables `NetworkManager`, `bluetooth`, and your chosen Display Manager (if any), then prints next steps.
-
----
-
-## Essential Shortcuts
-
-Click the **dot (`●`)** next to the clock on the top bar anytime to open the searchable floating cheatsheet, or browse the full table in [docs/keybindings.md](docs/keybindings.md).
-
-| Shortcut | Action |
-| :--- | :--- |
-| `Super + Enter` | Open terminal (`kitty`) |
-| `Super + D` | Application launcher (`quickshell`) |
-| `Super + E` | File manager (`yazi`) |
-| `Super + W` | Wallpaper picker |
-| `Super + V` | Clipboard history |
-| `Super + Shift + S` | Screenshot area to clipboard |
-| `Super + Q` | Close active window |
-| `Super + H / J / K / L` | Move focus (Vim style) |
-| `Super + 1..9, 0` | Switch workspace `1..10` |
-| `Super + Shift + E` | Power menu |
-| `Super + Shift + Esc` | Lock screen (`hyprlock`) |
-
----
-
-## Wallpapers
-
-The Wallpaper Picker is built directly into Quickshell and syncs both your desktop background (`hyprpaper`) and lock screen (`hyprlock`).
-
-- **Where to add photos:** place your images inside **`~/wallpapers/`** (created automatically by the installer with `Lady.png` and `Anime-Purple-Eyes.png`). `~/Wallpapers/` is also detected as a fallback if `~/wallpapers/` does not exist.
-- **Subfolders:** images organized in subfolders up to **2 levels deep** are discovered automatically.
-- **Supported formats:** `.jpg`, `.jpeg`, `.png`, `.webp`, `.bmp`.
-- **How to switch:** press **`Super + W`** to open the picker, type to filter by filename, and click a thumbnail (or press `Enter`) to apply it immediately — the selection persists across reboots.
-
----
-
-## Repository Structure
+</details>
 
 <details>
-<summary><strong>Click to view directory tree</strong></summary>
+<summary><strong>How the 5-Step Installer Works</strong></summary>
+
+<br />
+
+1. **Preflight & AUR Helper** — verifies non-root user and `pacman`, auto-detects `paru`/`yay` (or offers to install `paru-bin` / `yay-bin`).
+2. **Interactive Configuration** — asks everything upfront: GPU (`AMD`, `NVIDIA`, `Hybrid`, or `Intel / Skip`), keyboard layout (`us-intl` or `br-abnt2`), `SysWidget`, top bar MPRIS module, `btop`/`fastfetch`, Zsh + Oh My Posh, and Display Manager — then displays a summary for a **single confirmation**.
+3. **Installing Packages** — runs one batched `pacman -Syu --needed --noconfirm` pass and one AUR pass with `sudo` keep-alive.
+4. **Deploying Dotfiles** — creates `~/wallpapers`, copies bundled wallpapers, backs up existing `~/.config/*` folders, deploys `configs/`, and applies your choices only to the copies in `$HOME`.
+5. **Services & Summary** — enables `NetworkManager`, `bluetooth`, and your selected Display Manager, then prints next steps.
+
+</details>
+
+<details>
+<summary><strong>Wallpapers & Post-Installation Notes</strong></summary>
+
+<br />
+
+- **Wallpapers (`~/wallpapers/`):** `Lady.png` (default) and `Anime-Purple-Eyes.png` are bundled automatically (`~/Wallpapers/` is also detected as a fallback). Subfolders up to **2 levels deep** and `.jpg`, `.jpeg`, `.png`, `.webp`, `.bmp` files are supported. Selecting a wallpaper with <kbd>Super</kbd> + <kbd>W</kbd> updates both `hyprpaper` and `hyprlock` and persists across reboots.
+- **Media module (MPRIS):** works out of the box with **Spotifast**, standard **Spotify**, or any MPRIS player (non-Spotify players show a generic music icon). To use [Spotifast](https://spotifast.rocks), install it separately (e.g. `paru -S spotifast-bin`).
+- **NVIDIA users:** ensure the matching kernel driver (`nvidia-open` or `nvidia-dkms`) is installed for your kernel.
+- **Oh My Zsh (optional):** if you enabled Zsh, install Oh My Zsh and plugins (`zsh-autosuggestions`, `zsh-syntax-highlighting`, `fast-syntax-highlighting`) for the full setup.
+- **First login:** reboot or log out and choose **Hyprland** (or run `Hyprland` from TTY).
+
+</details>
+
+<details>
+<summary><strong>Repository Structure</strong></summary>
+
+<br />
 
 ```text
 hyprland-setup-arch/
 ├── install.sh                  # Pure-Bash linear orchestrator
 ├── .github/
-│   └── demo.webp               # Animated 16:9 demo (720p, 2x) shown in this README
+│   └── demo.webp               # Animated 16:9 demo (720p, 2x) shown above
 ├── configs/
 │   ├── .config/
 │   │   ├── btop/
@@ -152,12 +170,5 @@ hyprland-setup-arch/
 
 </details>
 
----
-
-## Post-Installation Notes
-
-- **Wallpapers:** `Lady.png` (default) and `Anime-Purple-Eyes.png` are copied to `~/wallpapers/`. Press **`Super + W`** to switch between them — both desktop and lock screen update together.
-- **NVIDIA users:** make sure the matching kernel driver (`nvidia-open` or `nvidia-dkms`) is installed for your kernel.
-- **Spotifast (optional):** if you kept the top bar MPRIS module, install [Spotifast](https://spotifast.rocks) separately via your AUR helper (e.g. `paru -S spotifast-bin`).
-- **Oh My Zsh (optional):** if you enabled the Zsh config, install Oh My Zsh and its plugins (`zsh-autosuggestions`, `zsh-syntax-highlighting`, `fast-syntax-highlighting`) for the full experience.
-- **Reboot or log out** and pick **Hyprland** (or run `Hyprland` from TTY).
+> [!TIP]
+> Press <kbd>Super</kbd> + <kbd>W</kbd> anytime to switch wallpapers (desktop + lock screen together), or hover/click the **`●`** dot on the top bar for the live keybindings cheatsheet.
