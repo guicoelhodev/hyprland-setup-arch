@@ -4,7 +4,6 @@ hypridle
 hyprlock
 hyprpaper
 hyprsunset
-hyprshutdown
 xdg-desktop-portal-hyprland
 xdg-desktop-portal-gtk
 

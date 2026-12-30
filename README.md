@@ -96,7 +96,7 @@ Hover or click the **dot (`●`)** next to the clock anytime to open the searcha
 | **Compositor** | `hyprland` (`hyprland.lua`) | Native Lua config, flat zero-gap layout, Vim-style bindings |
 | **Desktop Shell** | `quickshell` (QtQuick) | Unified bar, app launcher with usage history, notifications, clipboard history, wallpaper picker, hover popovers & `SysWidget` |
 | **Terminal & Files** | `kitty` + `yazi` | GPU-accelerated terminal & keyboard-driven file manager |
-| **Session & Idle** | `hyprlock`, `hypridle`, `hyprpaper`, `hyprsunset`, `hyprshutdown` | Lock screen, power management, wallpaper daemon, night light & clean shutdown |
+| **Session & Idle** | `hyprlock`, `hypridle`, `hyprpaper`, `hyprsunset` | Lock screen, power management, wallpaper daemon & night light |
 | **Login Manager** *(optional)* | `sddm` (custom dark theme) / `greetd + tuigreet` / keep current | Matching graphical greeter, ultra-light TUI, or leave yours untouched |
 | **Terminal Extras** *(optional)* | `btop` + `fastfetch` | Pre-configured system monitor & fetch info |
 | **Shell** *(optional)* | `zsh` + Oh My Posh (`zen.toml`) | Modular Zsh setup with `fzf`, `eza` & `neovim` |

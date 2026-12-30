@@ -12,8 +12,8 @@ HoverPopover {
     property int selectedIndex: 0
 
     readonly property var items: [
-        { icon: "󰐥", label: "Desligar", color: Theme.danger, cmd: ["hyprshutdown", "-t", "Desligando...", "--post-cmd", "systemctl poweroff"] },
-        { icon: "󰜉", label: "Reiniciar", color: Theme.warning, cmd: ["hyprshutdown", "-t", "Reiniciando...", "--post-cmd", "systemctl reboot"] },
+        { icon: "󰐥", label: "Desligar", color: Theme.danger, cmd: ["systemctl", "poweroff"] },
+        { icon: "󰜉", label: "Reiniciar", color: Theme.warning, cmd: ["systemctl", "reboot"] },
         { icon: "󰤄", label: "Suspender", color: Theme.accent, cmd: ["systemctl", "suspend"] }
     ]
 
